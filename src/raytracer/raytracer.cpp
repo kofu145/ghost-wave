@@ -271,13 +271,14 @@ glm::vec3 phongContribution(const SceneMaterial &material,
                             const SceneGlobalData &global,
                             const glm::vec3 &normal,
                             const glm::vec3 &viewDirection,
-                            const LightSample &light) {
+                            const LightSample &light,
+                            const glm::vec3 &diffuseColor) {
 
     // diffuse
     float diffuseFactor = std::max(0.0f, glm::dot(normal, light.direction));
 
     glm::vec3 diffuse =
-        global.kd * glm::vec3(material.cDiffuse) * diffuseFactor;
+        global.kd * diffuseColor * diffuseFactor;
 
     // specular
     glm::vec3 reflectedLight = glm::reflect(-light.direction, normal);
@@ -313,7 +314,23 @@ glm::vec3 RayTracer::shade(const WorldHit &hit, const Ray &ray,
     glm::vec3 color = global.ka * glm::vec3(material.cAmbient);
 
     // TODO: tex map & bump map probably here?
+    float u = hit.uv.x;
+    float v = hit.uv.y;
 
+    //default to material diffuse
+    glm::vec3 diffuseColor = glm::vec3(material.cDiffuse);
+
+    if (m_config.enableTextureMap && material.textureMap.isUsed) {
+        const TextureImage* texture = &scene.getTextureTable().at(material.textureMap.filename);
+
+        float repeatU = material.textureMap.repeatU;
+        float repeatV = material.textureMap.repeatV;
+
+        //sample texture and convert color to [0,1]
+        glm::vec3 textureColor = sampleBilinear(texture, u, v, repeatU, repeatV)/255.0f;
+
+        diffuseColor = (1-material.blend)*diffuseColor + material.blend*textureColor;
+    }
     for (const SceneLightData &light : scene.getLights()) {
 
         LightSample sample = sampleLight(light, hit.position);
@@ -328,7 +345,7 @@ glm::vec3 RayTracer::shade(const WorldHit &hit, const Ray &ray,
             continue;
         }
         color +=
-            phongContribution(material, global, normal, viewDirection, sample);
+            phongContribution(material, global, normal, viewDirection, sample, diffuseColor);
     }
 
     return color;

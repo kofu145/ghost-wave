@@ -1,5 +1,6 @@
 #include "cone.h"
 #include <cmath>
+#include <numbers>
 #include <limits>
 Hit Cone::intersect(const Ray &ray) const {
     Hit sideHit = intersectSide(ray);

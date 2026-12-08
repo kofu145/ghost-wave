@@ -1,5 +1,6 @@
 #include "sphere.h"
 #include <cmath>
+#include <numbers>
 #include <glm/geometric.hpp>
 
 Hit Sphere::intersect(const Ray &ray) const {
