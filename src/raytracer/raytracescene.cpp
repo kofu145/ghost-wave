@@ -60,6 +60,18 @@ RayTraceScene::RayTraceScene(int width, int height, const RenderData &metaData)
     for (const RenderShapeData &shape : metaData.shapes) {
         m_objects.push_back(makeSceneObject(shape));
     }
+
+    //load color textures
+    for (const SceneObject& object : m_objects) {
+        loadTexture(object.material.textureMap);
+    }
+
+    //load bump maps
+    for (const SceneObject& object : m_objects) {
+        loadTexture(object.material.bumpMap);
+    }
+
+
 }
 
 const int &RayTraceScene::width() const { return m_width; }
@@ -76,4 +88,33 @@ const std::vector<SceneLightData> &RayTraceScene::getLights() const {
 
 const std::vector<SceneObject> &RayTraceScene::getObjects() const {
     return m_objects;
+}
+
+const std::map<std::string, TextureImage>& RayTraceScene::getTextureTable() const {
+    return m_textureTable;
+}
+
+void RayTraceScene::loadTexture(const SceneFileMap& textureInfo) {
+    //skips unused maps and images already loaded
+    if (!textureInfo.isUsed || m_textureTable.find(textureInfo.filename) != m_textureTable.end()) {
+        return;
+    }
+
+    Image* img = loadImageFromFile(textureInfo.filename);
+
+    if (!img) {
+        throw std::runtime_error("Failed to load texture: " + textureInfo.filename);
+    }
+
+    TextureImage texture;
+    texture.width = img->width;
+    texture.height = img->height;
+
+    //copy loaded pixels into the stored vector
+    texture.data.assign(img->data, img->data + img->width * img->height);
+
+    delete[] img->data;
+    delete img;
+
+    m_textureTable.insert({textureInfo.filename, texture});
 }

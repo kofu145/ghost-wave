@@ -4,7 +4,9 @@
 #include "primitives/primitive.h"
 #include "utils/scenedata.h"
 #include "utils/sceneparser.h"
-
+#include <utils/imagereader.h>
+#include <map>
+#include <string>
 #include <memory>
 #include <vector>
 
@@ -38,6 +40,8 @@ class RayTraceScene {
         const std::vector<SceneLightData> &getLights() const;
         const std::vector<SceneObject> &getObjects() const;
 
+        const std::map<std::string, TextureImage>& getTextureTable() const;
+
     private:
         int m_width;
         int m_height;
@@ -47,4 +51,8 @@ class RayTraceScene {
 
         std::vector<SceneLightData> m_lights;
         std::vector<SceneObject> m_objects;
+
+        std::map<std::string, TextureImage> m_textureTable;
+
+        void loadTexture(const SceneFileMap& textureInfo);
 };

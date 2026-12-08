@@ -135,7 +135,52 @@ void RayTracer::intersectObject(const Ray &ray, const SceneObject &object,
     closest.object = &object;
 
     // TODO: UV mappinhg
-    closest.uv = glm::vec2(0.0f);
+    closest.uv = object.geometry->getUV(closest.localPosition);
+}
+
+glm::vec3 sampleBilinear(const TextureImage* texture, float u, float v, float repeatU, float repeatV) {
+    //original x,y
+    float fracX = u*repeatU*texture->width;
+    float fracY = (1-v) * repeatV*texture->height;
+
+    //left and right col of x,y
+    int colL = std::floor(fracX -0.5);
+    int colR = colL + 1;
+
+    //top, bottom rows of x,y
+    int rowT = std::floor(fracY -0.5);
+    int rowB = rowT + 1;
+
+    float tx = fracX - (colL+0.5f);
+    float ty = fracY-(rowT+0.5f);
+
+    int width = texture->width;
+    int height = texture->height;
+
+    //wrap textures
+    colL = (colL % width + width) % width;
+    colR = (colR % width + width) % width;
+    rowT = (rowT % height + height) % height;
+    rowB = (rowB % height + height) % height;
+
+    RGBA topLeftColor = texture->data[rowT*texture->width + colL];
+    RGBA topRightColor = texture->data[rowT*texture->width+colR];
+    glm::vec3 tLeft = glm::vec3(topLeftColor.r, topLeftColor.g, topLeftColor.b);
+    glm::vec3 tRight = glm::vec3(topRightColor.r, topRightColor.g, topRightColor.b);
+
+    glm::vec3 p1 = (1 - tx) * tLeft + tx*tRight;
+
+    RGBA bottomLeftColor = texture->data[rowB*texture->width + colL];
+    RGBA bottomRightColor = texture->data[rowB*texture->width + colR];
+
+    glm::vec3 bLeft = glm::vec3(bottomLeftColor.r, bottomLeftColor.g, bottomLeftColor.b);
+    glm::vec3 bRight = glm::vec3(bottomRightColor.r, bottomRightColor.g, bottomRightColor.b);
+
+    glm::vec3 p2 = (1-tx)*bLeft + tx*bRight;
+
+    glm::vec3 p = (1-ty)*p1 + ty*p2;
+
+    return p;
 }
 
 namespace {
