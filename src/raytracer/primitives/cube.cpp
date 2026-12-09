@@ -159,38 +159,39 @@ UVDerivatives Cube::getUVDerivatives(const glm::vec3 &p,
 
     return {glm::vec3(-1, 0, 0), glm::vec3(0, 1, 0)};
 }
-std::tuple<glm::vec3, glm::vec3> Cube::getSurfaceDerivative(const glm::vec3 &point) const {
-    //x faces
+std::tuple<glm::vec3, glm::vec3>
+Cube::getSurfaceDerivative(const glm::vec3 &point) const {
+    // x faces
     if (std::abs(point[0]) >= std::abs(point[1]) &&
         std::abs(point[0]) >= std::abs(point[2])) {
 
-        //right x face
+        // right x face
         if (point[0] > 0) {
-            return {glm::vec3(0,0,-1), glm::vec3(0,1,0)};
+            return {glm::vec3(0, 0, -1), glm::vec3(0, 1, 0)};
         }
-        //left xface
+        // left xface
         else {
-            return {glm::vec3(0,0,1), glm::vec3(0,1,0)};
+            return {glm::vec3(0, 0, 1), glm::vec3(0, 1, 0)};
         }
     }
-    //y faces
+    // y faces
     else if (std::abs(point[1]) >= std::abs(point[2])) {
-        //top y face
+        // top y face
         if (point[1] > 0) {
-            return {glm::vec3(1,0,0), glm::vec3(0,0,-1)};
+            return {glm::vec3(1, 0, 0), glm::vec3(0, 0, -1)};
         }
-        //bottom y face
+        // bottom y face
         else {
-            return {glm::vec3(1,0,0), glm::vec3(0,0,1)};
+            return {glm::vec3(1, 0, 0), glm::vec3(0, 0, 1)};
         }
     }
-    //front z face
+    // front z face
     else if (point[2] > 0) {
-        return {glm::vec3(1,0,0), glm::vec3(0,1,0)};
+        return {glm::vec3(1, 0, 0), glm::vec3(0, 1, 0)};
     }
-    //back z face
+    // back z face
     else {
-        return {glm::vec3(-1,0,0), glm::vec3(0,1,0)};
+        return {glm::vec3(-1, 0, 0), glm::vec3(0, 1, 0)};
     }
 }
 
