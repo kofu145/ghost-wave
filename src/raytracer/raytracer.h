@@ -2,6 +2,7 @@
 
 #include "utils/ini_utils.h"
 #include "utils/rgba.h"
+#include "raytracer/jitter.h"
 #include <glm/glm.hpp>
 #include <limits>
 
@@ -67,10 +68,10 @@ class RayTracer {
                                float pixelY) const;
 
         glm::vec3 renderPixel(int row, int col, const CameraFrame &frame,
-                              const RayTraceScene &scene) const;
+                              const RayTraceScene &scene, Jitter &jitter) const;
 
         glm::vec3 traceColor(const Ray &ray, const RayTraceScene &scene,
-                             int depth) const;
+                             int depth, Jitter &jitter) const;
 
         RGBA toRGBA(glm::vec3 color) const;
 
@@ -83,7 +84,7 @@ class RayTracer {
 
         // lighting methods
         glm::vec3 shade(const WorldHit &hit, const Ray &ray,
-                        const RayTraceScene &scene) const;
+                        const RayTraceScene &scene, Jitter &jitter) const;
 
         bool isShadowed(const WorldHit &hit, const glm::vec3 &normal,
                         const glm::vec3 &lightDirection,
@@ -92,5 +93,13 @@ class RayTracer {
 
         glm::vec3 reflectionContribution(const WorldHit &hit, const Ray &ray,
                                          const RayTraceScene &scene,
-                                         int depth) const;
+                                         int depth, Jitter &jitter) const;
+
+        // Shadow ray from the hit (offset along normal) to a specific point.
+        bool isOccludedTowards(const WorldHit &hit, const glm::vec3 &normal,
+                               const glm::vec3 &target, const RayTraceScene &scene) const;
+
+        // Fraction of the light reaching the hit: 0/1 for point/spot/directional, visible cells / total for area.
+        float intensityAt(const WorldHit &hit, const glm::vec3 &normal, const glm::vec3 &lightDirection,
+                          const SceneLightData &light, const RayTraceScene &scene, Jitter &jitter) const;
 };

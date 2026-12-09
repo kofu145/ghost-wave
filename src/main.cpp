@@ -8,10 +8,64 @@
 #include "utils/sceneparser.h"
 #include "raytracer/raytracer.h"
 #include "raytracer/raytracescene.h"
+#include "wfc/solver.h"
+#include "wfc/cityexport.h"
+#include "wfc/presets.h"
+
+// Usage: projects_ray --wfc <width> <depth> <seed> <output.json> [preset]
+// Presets are listed in wfc/presets.h (default if omitted).
+static int runWfc(const QStringList &args) {
+    if (args.size() != 6 && args.size() != 7) {
+        std::cerr << "Usage: --wfc <width> <depth> <seed> <output.json> [preset]" << std::endl;
+        return 1;
+    }
+    int w = args[2].toInt(), d = args[3].toInt();
+    uint32_t seed = args[4].toUInt();
+    std::string out = args[5].toStdString();
+    std::string preset = args.size() == 7 ? args[6].toStdString() : "default";
+
+    if (!wfc::isPreset(preset)) {
+        std::cerr << "Unknown preset \"" << preset << "\". Options:";
+        for (const auto &n : wfc::presetNames()) std::cerr << " " << n;
+        std::cerr << std::endl;
+        return 1;
+    }
+
+    wfc::Tileset tiles = wfc::makePresetTileset(preset);
+    wfc::Solver solver(tiles, w, d, seed);
+    wfc::applyPresetConstraints(preset, tiles, solver);
+    bool ok = solver.run();
+
+    std::cout << "preset: " << preset << "\n"
+              << solver.toAscii()
+              << "solved: " << ok
+              << "  valid: " << solver.validate()
+              << "  restarts: " << solver.restarts()
+              << "  final seed: " << solver.finalSeed() << std::endl;
+
+    if (!ok) {
+        std::cout << "No solution found; scenefile not written." << std::endl;
+        return 0;   // a reported failure is an expected outcome for some tests
+    }
+
+    wfc::CityParams params;
+    params.seed = seed;
+    if (!wfc::exportScenefile(solver, tiles, params, out)) {
+        std::cerr << "Error: failed to write \"" << out << "\"" << std::endl;
+        return 1;
+    }
+    std::cout << "Wrote scenefile to \"" << out << "\"" << std::endl;
+    return 0;
+}
 
 int main(int argc, char *argv[])
 {
     QCoreApplication a(argc, argv);
+
+    // WFC city generation mode (checked before QCommandLineParser, which rejects unknown options)
+    if (a.arguments().size() > 1 && a.arguments()[1] == "--wfc") {
+        return runWfc(a.arguments());
+    }
 
     QCommandLineParser parser;
     parser.addHelpOption();

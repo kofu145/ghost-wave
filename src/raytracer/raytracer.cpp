@@ -1,6 +1,7 @@
 #include "raytracer.h"
 #include "raytracer/hit.h"
 #include "raytracer/ray.h"
+#include "raytracer/jitter.h"
 #include "raytracescene.h"
 
 #include <algorithm>
@@ -19,7 +20,8 @@ void RayTracer::render(RGBA *imageData, const RayTraceScene &scene) {
     for (int row = 0; row < frame.height; ++row) {
         for (int col = 0; col < frame.width; ++col) {
 
-            glm::vec3 color = renderPixel(row, col, frame, scene);
+            Jitter jitter = Jitter::random(uint32_t(row * frame.width + col));
+            glm::vec3 color = renderPixel(row, col, frame, scene, jitter);
 
             imageData[row * frame.width + col] = toRGBA(color);
         }
@@ -27,7 +29,7 @@ void RayTracer::render(RGBA *imageData, const RayTraceScene &scene) {
 }
 
 glm::vec3 RayTracer::renderPixel(int row, int col, const CameraFrame &frame,
-                                 const RayTraceScene &scene) const {
+                                 const RayTraceScene &scene, Jitter &jitter) const {
 
     Ray ray = generatePrimaryRay(frame, col + 0.5f, row + 0.5f);
 
@@ -38,19 +40,19 @@ glm::vec3 RayTracer::renderPixel(int row, int col, const CameraFrame &frame,
                        : glm::vec3(0.0f);
     }
 
-    return traceColor(ray, scene, 0);
+    return traceColor(ray, scene, 0, jitter);
 }
 
 glm::vec3 RayTracer::traceColor(const Ray &ray, const RayTraceScene &scene,
-                                int depth) const {
+                                int depth, Jitter &jitter) const {
 
     WorldHit hit = traceRay(ray, scene);
 
     if (!hit.hit)
         return glm::vec3(0.0f);
 
-    glm::vec3 color = shade(hit, ray, scene);
-    color += reflectionContribution(hit, ray, scene, depth);
+    glm::vec3 color = shade(hit, ray, scene, jitter);
+    color += reflectionContribution(hit, ray, scene, depth, jitter);
 
     return color;
 }
@@ -229,6 +231,19 @@ float spotlightFalloff(const SceneLightData &light, const glm::vec3 &toLight) {
     return 1.0f - 3.0f * t * t + 2.0f * t * t * t;
 }
 
+LightSample sampleLightPoint(const SceneLightData &light, const glm::vec3 &position,
+                             const glm::vec3 &lightPoint) {
+    LightSample sample;
+    sample.color = glm::vec3(light.color);
+    glm::vec3 toLight = lightPoint - position;
+    float distance = glm::length(toLight);
+    if (distance <= 1e-8f) return sample;
+    sample.direction = toLight / distance;
+    sample.attenuation = distanceAttenuation(light, distance);
+    sample.valid = sample.attenuation > 0.0f;
+    return sample;
+}
+
 LightSample sampleLight(const SceneLightData &light,
                         const glm::vec3 &position) {
 
@@ -263,6 +278,8 @@ LightSample sampleLight(const SceneLightData &light,
         }
         break;
     }
+    case LightType::LIGHT_AREA:
+        return sampleLightPoint(light, position, glm::vec3(light.pos));
 
     default:
         return sample;
@@ -271,6 +288,17 @@ LightSample sampleLight(const SceneLightData &light,
     sample.valid = sample.attenuation > 0.0f;
 
     return sample;
+}
+
+glm::vec3 pointOnLight(const SceneLightData &light, int u, int v, float ju = 0.5f, float jv = 0.5f) {
+    return glm::vec3(light.corner + light.uvec * (float(u) + ju) + light.vvec * (float(v) + jv));
+}
+
+glm::vec3 jitteredPointOnLight(const SceneLightData &light, int u, int v, Jitter &jitter) {
+    if (!light.jitter) return pointOnLight(light, u, v);
+    float ju = jitter.next();   // u first...
+    float jv = jitter.next();   // ...then v
+    return pointOnLight(light, u, v, ju, jv);
 }
 
 glm::vec3 phongContribution(const SceneMaterial &material,
@@ -301,10 +329,25 @@ glm::vec3 phongContribution(const SceneMaterial &material,
     return light.attenuation * light.color * (diffuse + specular);
 }
 
+glm::vec3 areaPhong(const SceneLightData &light, const SceneMaterial &material,
+                    const SceneGlobalData &global, const glm::vec3 &position,
+                    const glm::vec3 &normal, const glm::vec3 &viewDirection,
+                    const glm::vec3 &diffuseColor, Jitter &jitter) {
+    glm::vec3 sum(0.0f);
+    for (int v = 0; v < light.vsteps; v++) {
+        for (int u = 0; u < light.usteps; u++) {
+            LightSample s = sampleLightPoint(light, position, jitteredPointOnLight(light, u, v, jitter));
+            if (!s.valid || glm::dot(normal, s.direction) <= 0.0f) continue;   // back-facing sample adds 0
+            sum += phongContribution(material, global, normal, viewDirection, s, diffuseColor);
+        }
+    }
+    return sum / float(light.samples);
+}
+
 } // namespace
 
 glm::vec3 RayTracer::shade(const WorldHit &hit, const Ray &ray,
-                           const RayTraceScene &scene) const {
+                           const RayTraceScene &scene, Jitter &jitter) const {
 
     const SceneMaterial &material = *hit.material;
     const SceneGlobalData &global = scene.getGlobalData();
@@ -419,20 +462,19 @@ glm::vec3 RayTracer::shade(const WorldHit &hit, const Ray &ray,
     }
 
     for (const SceneLightData &light : scene.getLights()) {
-
         LightSample sample = sampleLight(light, hit.position);
+        if (!sample.valid) continue;
 
-        if (!sample.valid)
-            continue;
-        if (glm::dot(phongNormal, sample.direction) <= 0.0f)
-            continue;
-        // obj checking here
-        if (m_config.enableShadow &&
-            isShadowed(hit, normal, sample.direction, light, scene)) {
-            continue;
-        }
-        color +=
-            phongContribution(material, global, phongNormal, viewDirection, sample, diffuseColor);
+        bool isArea = light.type == LightType::LIGHT_AREA;
+        if (!isArea && glm::dot(phongNormal, sample.direction) <= 0.0f) continue;   // area lights check per sample
+
+        float visibility = intensityAt(hit, normal, sample.direction, light, scene, jitter);
+        if (visibility <= 0.0f) continue;
+
+        glm::vec3 direct = isArea
+                               ? areaPhong(light, material, global, hit.position, phongNormal, viewDirection, diffuseColor, jitter)
+                               : phongContribution(material, global, phongNormal, viewDirection, sample, diffuseColor);
+        color += visibility * direct;
     }
 
     return color;
@@ -466,7 +508,7 @@ bool RayTracer::isShadowed(const WorldHit &hit, const glm::vec3 &normal,
 
 glm::vec3 RayTracer::reflectionContribution(const WorldHit &hit, const Ray &ray,
                                             const RayTraceScene &scene,
-                                            int depth) const {
+                                            int depth, Jitter &jitter) const {
 
     if (!m_config.enableReflection || depth >= m_config.maxRecursiveDepth) {
         return glm::vec3(0.0f);
@@ -487,5 +529,28 @@ glm::vec3 RayTracer::reflectionContribution(const WorldHit &hit, const Ray &ray,
         glm::dot(direction, hit.normal) >= 0.0f ? hit.normal : -hit.normal;
 
     Ray reflectedRay{hit.position + rayEpsilon * offsetNormal, direction};
-    return weight * traceColor(reflectedRay, scene, depth + 1);
+    return weight * traceColor(reflectedRay, scene, depth + 1, jitter);
+}
+
+bool RayTracer::isOccludedTowards(const WorldHit &hit, const glm::vec3 &normal,
+                                  const glm::vec3 &target, const RayTraceScene &scene) const {
+    glm::vec3 origin = hit.position + rayEpsilon * normal;
+    glm::vec3 toTarget = target - origin;
+    float maxDistance = glm::length(toTarget);
+    if (maxDistance <= 1e-8f) return false;
+    return traceRay(Ray{origin, toTarget / maxDistance}, scene, maxDistance).hit;
+}
+
+float RayTracer::intensityAt(const WorldHit &hit, const glm::vec3 &normal, const glm::vec3 &lightDirection,
+                             const SceneLightData &light, const RayTraceScene &scene, Jitter &jitter) const {
+    if (!m_config.enableShadow) return 1.0f;
+    if (light.type != LightType::LIGHT_AREA)
+        return isShadowed(hit, normal, lightDirection, light, scene) ? 0.0f : 1.0f;
+
+    int visible = 0;
+    for (int v = 0; v < light.vsteps; v++)
+        for (int u = 0; u < light.usteps; u++)
+            if (!isOccludedTowards(hit, normal, jitteredPointOnLight(light, u, v, jitter), scene))
+                visible++;
+    return float(visible) / float(light.samples);
 }

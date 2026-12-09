@@ -1,0 +1,9 @@
+preset: default
+bb|b||*T
+|++T+|B|
+b|b|boB|
+|T|X||TX
+Bbb|+|TT
+T||TT|||
+solved: 1  valid: 1  restarts: 0  final seed: 4
+Wrote scenefile to "scenefiles/wfc/city_8x6_s4.json"

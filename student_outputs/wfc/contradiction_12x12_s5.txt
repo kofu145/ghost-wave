@@ -1,0 +1,15 @@
+preset: contradiction
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooXXXXXXXoo
+oooXXXXXXXoo
+oooXXXXXXXoo
+oooXXXXXXXoo
+oooXXXXXXXoo
+oXoooooooooo
+ooooooooooXo
+ooXXXooXXooo
+oooooooooooo
+solved: 1  valid: 1  restarts: 14  final seed: 19
+Wrote scenefile to "scenefiles/wfc/contradiction_12x12_s5.json"

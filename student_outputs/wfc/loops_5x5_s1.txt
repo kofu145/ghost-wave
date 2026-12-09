@@ -1,0 +1,8 @@
+preset: loops
++|+++
++|+||
++++++
+|||++
++++|+
+solved: 0  valid: 0  restarts: 101  final seed: 102
+No solution found; scenefile not written.

@@ -1,0 +1,4 @@
+preset: default
+*
+solved: 1  valid: 1  restarts: 0  final seed: 1
+Wrote scenefile to "scenefiles/wfc/city_1x1_s1.json"

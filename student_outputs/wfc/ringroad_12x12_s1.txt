@@ -1,0 +1,15 @@
+preset: ringroad
++||||||||||+
+|bbbBb*B*bb|
+|bb+||+bbb*|
+|Bb|b+TT|||T
+|B*|#|+T+bb|
+|bb|b|T|+bb|
+T||Tbo|#boB|
+TT|X||X|+|#|
+||#|b#|b||b|
+|+|T||+b||b|
+|bbbbb*b||b|
++|||||||TT|+
+solved: 1  valid: 1  restarts: 0  final seed: 1
+Wrote scenefile to "scenefiles/wfc/ringroad_12x12_s1.json"
