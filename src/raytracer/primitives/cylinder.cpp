@@ -200,6 +200,32 @@ UVDerivatives Cylinder::getUVDerivatives(const glm::vec3 &p,
     return {du, dv};
 }
 
+std::tuple<glm::vec3, glm::vec3> Cylinder::getSurfaceDerivative(const glm::vec3 &point) const {
+    float pi = std::numbers::pi;
+
+    //cylinder wall
+    if (point[0]*point[0] + point[2]*point[2] >= point[1]*point[1]) {
+        glm::vec3 pV = glm::vec3(0,1,0);
+
+        float xU = 2.0f * pi * point[2];
+        float zU = -2.0f * pi * point[0];
+
+        glm::vec3 pU = glm::vec3(xU, 0.0f, zU);
+
+        return {pU, pV};
+    }
+
+    //top cap
+    else if (point[1] > 0) {
+        return {glm::vec3(1,0,0), glm::vec3(0,0,-1)};
+    }
+    //bottom cap
+    else {
+        return {glm::vec3(1,0,0), glm::vec3(0,0,1)};
+    }
+
+}
+
 glm::vec3 Cylinder::getNormalDifferential(const glm::vec3 &p,
                                           const glm::vec3 &normal,
                                           const glm::vec3 &dp) const {

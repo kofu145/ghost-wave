@@ -2,6 +2,7 @@
 #include "glm/fwd.hpp"
 #include "raytracer/hit.h"
 #include "raytracer/ray.h"
+#include <tuple>
 
 struct UVDerivatives {
         glm::vec3 du{0.0f};
@@ -18,6 +19,8 @@ class Primitive {
         }
         virtual UVDerivatives
         getUVDerivatives(const glm::vec3 &p, const glm::vec3 &normal) const = 0;
+
+        virtual std::tuple<glm::vec3, glm::vec3> getSurfaceDerivative(const glm::vec3& point) const = 0;
 
         virtual glm::vec3 getNormalDifferential(const glm::vec3 &p,
                                                 const glm::vec3 &normal,

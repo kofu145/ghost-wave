@@ -183,6 +183,12 @@ glm::vec3 sampleBilinear(const TextureImage* texture, float u, float v, float re
     return p;
 }
 
+float sampleHeight(const TextureImage* texture, float u, float v, float repeatU, float repeatV) {
+    glm::vec3 color = sampleBilinear(texture, u, v, repeatU, repeatV);
+    return color.r/255.0f;
+}
+
+
 namespace {
 struct LightSample {
         glm::vec3 direction{0.0f};
@@ -317,6 +323,8 @@ glm::vec3 RayTracer::shade(const WorldHit &hit, const Ray &ray,
     float u = hit.uv.x;
     float v = hit.uv.y;
 
+    auto [pU, pV] = hit.object->geometry->getSurfaceDerivative(hit.localPosition);
+
     //default to material diffuse
     glm::vec3 diffuseColor = glm::vec3(material.cDiffuse);
 
@@ -331,13 +339,54 @@ glm::vec3 RayTracer::shade(const WorldHit &hit, const Ray &ray,
 
         diffuseColor = (1-material.blend)*diffuseColor + material.blend*textureColor;
     }
+    glm::vec3 phongNormal = normal;
+    if (material.bumpMap.isUsed) {
+        const TextureImage* bumpTexture = &scene.getTextureTable().at(material.bumpMap.filename);
+
+        float repeatU = material.bumpMap.repeatU;
+        float repeatV = material.bumpMap.repeatV;
+
+        float height = sampleHeight(bumpTexture, u, v, repeatU, repeatV);
+
+        //UV step to bump texel
+        float deltaU = 1.0/(bumpTexture->width * repeatU);
+        float deltaV = 1.0/(bumpTexture->height * repeatV);
+
+        float nextHeightU = sampleHeight(bumpTexture, u+deltaU, v, repeatU, repeatV);
+        float nextHeightV = sampleHeight(bumpTexture, u, v+deltaV, repeatU, repeatV);
+
+        //estimate height slopes using nearby samples
+        float fU = (nextHeightU - height)/deltaU;
+        float fV = (nextHeightV - height)/deltaV;
+
+        glm::vec3 objN = glm::cross(pU, pV);
+        float lengthN = glm::length(objN);
+
+        if (lengthN > 1e-6f) {
+            //normal perturbed terms
+            glm::vec3 perturbedU = fU * glm::cross(objN, pV)/lengthN;
+            glm::vec3 perturbedV = fV * glm::cross(pU, objN)/lengthN;
+            glm::vec3 bumpedObj = objN + perturbedU + perturbedV;
+
+            //transform bumped normal to world space for phong
+            glm::vec3 bumpedWorld =hit.object->normalToworld * bumpedObj;
+
+            phongNormal = glm::normalize(bumpedWorld);
+
+            if (glm::dot(hit.normal, ray.direction) > 0.0f) {
+                phongNormal = -phongNormal;
+            }
+
+        }
+    }
+
     for (const SceneLightData &light : scene.getLights()) {
 
         LightSample sample = sampleLight(light, hit.position);
 
         if (!sample.valid)
             continue;
-        if (glm::dot(normal, sample.direction) <= 0.0f)
+        if (glm::dot(phongNormal, sample.direction) <= 0.0f)
             continue;
         // obj checking here
         if (m_config.enableShadow &&
@@ -345,7 +394,7 @@ glm::vec3 RayTracer::shade(const WorldHit &hit, const Ray &ray,
             continue;
         }
         color +=
-            phongContribution(material, global, normal, viewDirection, sample, diffuseColor);
+            phongContribution(material, global, phongNormal, viewDirection, sample, diffuseColor);
     }
 
     return color;

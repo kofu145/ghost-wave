@@ -156,6 +156,34 @@ UVDerivatives Cone::getUVDerivatives(const glm::vec3 &p,
     return {du, dv};
 }
 
+std::tuple<glm::vec3, glm::vec3> Cone::getSurfaceDerivative(const glm::vec3 &point) const {
+    float eps = 1e-5f;
+    float pi = std::numbers::pi;
+
+    //bottom cap
+    if (std::abs(point[1] + 0.5f) < 1e-4f) {
+        return {glm::vec3(1,0,0), glm::vec3(0,0,1)};
+    }
+    //cone wall
+    else {
+        float radius = 0.5f * (0.5f - point[1]);
+
+        if (radius < eps) {
+            return {glm::vec3(0.0f), glm::vec3(0.0f)};
+        }
+
+        float xU = 2.0f * pi * point[2];
+        float zU = -2.0f * pi * point[0];
+        glm::vec3 pU = glm::vec3(xU, 0.0f, zU);
+
+        float xV = -0.5f * point[0]/radius;
+        float zV = -0.5f * point[2]/radius;
+        glm::vec3 pV = glm::vec3(xV, 1.0f, zV);
+
+        return {pU, pV};
+    }
+}
+
 glm::vec3 Cone::getNormalDifferential(const glm::vec3 &p,
                                       const glm::vec3 &normal,
                                       const glm::vec3 &dp) const {

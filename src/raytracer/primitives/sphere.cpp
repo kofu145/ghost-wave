@@ -96,6 +96,33 @@ UVDerivatives Sphere::getUVDerivatives(const glm::vec3 &p,
     return {du, dv};
 }
 
+std::tuple<glm::vec3, glm::vec3> Sphere::getSurfaceDerivative(const glm::vec3 &point) const {
+    float pi = std::numbers::pi;
+
+    //movement around sphere related to U
+    float xU = 2.0f * pi * point[2];
+    float yU = 0.0f;
+    float zU = -2.0f * pi * point[0];
+
+    //radius at current height
+    float radiusXZ = std::sqrt(point[0] * point[0] + point[2] * point[2]);
+
+    //poles
+    if (radiusXZ < 1e-6f) {
+        return {glm::vec3(0.0f), glm::vec3(0.0f)};
+    }
+
+    //lattitude movement related to V
+    float xV = -pi * point[1] * point[0]/radiusXZ;
+    float yV = pi * radiusXZ;
+    float zV = -pi * point[1] * point[2]/radiusXZ;
+
+    glm::vec3 pU = glm::vec3(xU, yU, zU);
+    glm::vec3 pV = glm::vec3(xV, yV, zV);
+
+    return {pU, pV};
+}
+
 glm::vec3 Sphere::getNormalDifferential(const glm::vec3 &p,
                                         const glm::vec3 &normal,
                                         const glm::vec3 &dp) const {
