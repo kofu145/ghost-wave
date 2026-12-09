@@ -1,5 +1,5 @@
 preset: default
-|*B
+|Bb
 |bB
 Tbb
 solved: 1  valid: 1  restarts: 0  final seed: 1

@@ -1,12 +1,12 @@
 preset: plaza
-|T+|X||XX
-b|Bb+||XX
-b|bb#bb||
-b|+||||XX
-b||b#*b|T
-b||bbb*T+
-TXX|||TX|
-TXX|||XX|
-||T|||XX|
+bbb+|||XX
+BbBbBbb||
+bbbbbbb||
+Bbbb#Bb|T
+bbbb#Bb||
+bBbbbbbTX
+T||||||XX
+|BbBbb#||
+|bbbbBB|T
 solved: 1  valid: 1  restarts: 0  final seed: 1
 Wrote scenefile to "scenefiles/wfc/plaza_9x9_s1.json"

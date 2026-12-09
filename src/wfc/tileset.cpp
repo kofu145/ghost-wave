@@ -75,7 +75,7 @@ Tileset Tileset::makeCityTileset() {
     ts.addTile(TileKind::ROAD_END,      "road_end",      'o', { R, W, W, W }, 0.05f);
     ts.addTile(TileKind::BUILDING,      "building",      'b', { W, W, W, W }, 4.0f, false);
     ts.addTile(TileKind::TOWER,         "tower",         'B', { W, W, W, W }, 1.0f, false);
-    ts.addTile(TileKind::PARK,          "park",          '*', { W, W, W, W }, 0.6f, false);
+    // No parks in the city tileset (removed for the final renders)
     ts.addTile(TileKind::PLAZA,         "plaza",         '#', { W, W, W, W }, 0.3f, false);
     ts.buildCompatibility();
     return ts;

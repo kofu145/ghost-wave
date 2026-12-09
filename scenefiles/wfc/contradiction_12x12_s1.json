@@ -52,6 +52,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -63,6 +67,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -160,6 +167,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -171,6 +182,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -268,6 +282,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -279,6 +297,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -376,6 +397,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -387,6 +412,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -484,6 +512,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -495,6 +527,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -592,6 +627,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -603,6 +642,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -700,6 +742,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -711,6 +757,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -808,6 +857,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -819,6 +872,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -916,6 +972,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -927,6 +987,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -1024,6 +1087,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -1035,6 +1102,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -1132,6 +1202,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -1143,6 +1217,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -1240,6 +1317,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -1251,6 +1332,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -1348,6 +1432,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -1359,6 +1447,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -1456,6 +1547,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -1467,6 +1562,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -1564,6 +1662,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -1575,6 +1677,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -1672,6 +1777,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -1683,6 +1792,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -1780,6 +1892,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -1791,6 +1907,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -1888,6 +2007,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -1899,6 +2022,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -1996,6 +2122,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -2007,6 +2137,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -2203,6 +2336,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -2214,6 +2351,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -2410,6 +2550,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -2421,6 +2565,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -2518,6 +2665,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -2529,6 +2680,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -2626,6 +2780,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -2637,6 +2795,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -2734,6 +2895,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -2745,6 +2910,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -2842,6 +3010,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -2853,6 +3025,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -2950,6 +3125,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -2961,6 +3140,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -3157,6 +3339,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -3168,6 +3354,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -3364,6 +3553,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -3375,6 +3568,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -3472,6 +3668,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -3483,6 +3683,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -3580,6 +3783,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -3591,6 +3798,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -3688,6 +3898,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -3699,6 +3913,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -3895,6 +4112,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -3906,6 +4127,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -4102,6 +4326,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -4113,6 +4341,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -4210,6 +4441,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -4221,6 +4456,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -4318,6 +4556,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -4329,6 +4571,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -4426,6 +4671,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -4437,6 +4686,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -4534,6 +4786,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -4545,6 +4801,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -4642,6 +4901,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -4653,6 +4916,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -4849,6 +5115,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -4860,6 +5130,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -5056,6 +5329,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -5067,6 +5344,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -5164,6 +5444,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -5175,6 +5459,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -5272,6 +5559,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -5283,6 +5574,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -5380,6 +5674,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -5391,6 +5689,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -5587,6 +5888,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -5598,6 +5903,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -5794,6 +6102,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -5805,6 +6117,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -5902,6 +6217,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -5913,6 +6232,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -6010,6 +6332,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -6021,6 +6347,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -6118,6 +6447,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -6129,6 +6462,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -6226,6 +6562,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -6237,6 +6577,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -6334,6 +6677,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -6345,6 +6692,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -6541,6 +6891,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -6552,6 +6906,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -6748,6 +7105,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -6759,6 +7120,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -6856,6 +7220,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -6867,6 +7235,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -6964,6 +7335,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -6975,6 +7350,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -7072,6 +7450,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -7083,6 +7465,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -7279,6 +7664,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -7290,6 +7679,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -7486,6 +7878,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -7497,6 +7893,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -7594,6 +7993,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -7605,6 +8008,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -7702,6 +8108,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -7713,6 +8123,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -7810,6 +8223,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -7821,6 +8238,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -7918,6 +8338,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -7929,6 +8353,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -8026,6 +8453,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -8037,6 +8468,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -8233,6 +8667,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -8244,6 +8682,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -8440,6 +8881,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -8451,6 +8896,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -8548,6 +8996,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -8559,6 +9011,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -8656,6 +9111,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -8667,6 +9126,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -8764,6 +9226,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -8775,6 +9241,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -8971,6 +9440,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -8982,6 +9455,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -9178,6 +9654,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -9189,6 +9669,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -9286,6 +9769,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -9297,6 +9784,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -9394,6 +9884,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -9405,6 +9899,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -9502,6 +9999,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -9513,6 +10014,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -9610,6 +10114,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -9621,6 +10129,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -9718,6 +10229,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -9729,6 +10244,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -9925,6 +10443,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -9936,6 +10458,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -10132,6 +10657,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -10143,6 +10672,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -10240,6 +10772,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -10251,6 +10787,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -10348,6 +10887,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -10359,6 +10902,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -10456,6 +11002,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -10467,6 +11017,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -10663,6 +11216,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -10674,6 +11231,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -10870,6 +11430,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -10881,6 +11445,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -10978,6 +11545,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -10989,6 +11560,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -11086,6 +11660,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -11097,6 +11675,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -11194,6 +11775,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -11205,6 +11790,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -11302,6 +11890,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -11313,6 +11905,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -11410,6 +12005,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -11421,6 +12020,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -11617,6 +12219,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -11628,6 +12234,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -11824,6 +12433,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -11835,6 +12448,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -11932,6 +12548,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -11943,6 +12563,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -12040,6 +12663,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -12051,6 +12678,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -12148,6 +12778,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -12159,6 +12793,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -12256,6 +12893,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -12267,6 +12908,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -12364,6 +13008,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -12375,6 +13023,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -12472,6 +13123,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -12483,6 +13138,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -12679,6 +13337,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -12690,6 +13352,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -12886,6 +13551,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -12897,6 +13566,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -12994,6 +13666,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -13005,6 +13681,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -13102,6 +13781,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -13113,6 +13796,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -13210,6 +13896,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -13221,6 +13911,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -13318,6 +14011,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -13329,6 +14026,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -13426,6 +14126,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -13437,6 +14141,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -13534,6 +14241,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -13545,6 +14256,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -13642,6 +14356,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -13653,6 +14371,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -13750,6 +14471,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -13761,6 +14486,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -13858,6 +14586,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -13869,6 +14601,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -13966,6 +14701,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -13977,6 +14716,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -14173,6 +14915,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -14184,6 +14930,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -14380,6 +15129,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -14391,6 +15144,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -14488,6 +15244,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -14499,6 +15259,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -14596,6 +15359,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -14607,6 +15374,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -14704,6 +15474,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -14715,6 +15489,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -14812,6 +15589,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -14823,6 +15604,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -14920,6 +15704,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -14931,6 +15719,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -15028,6 +15819,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -15039,6 +15834,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -15136,6 +15934,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -15147,6 +15949,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -15244,6 +16049,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -15255,6 +16064,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -15352,6 +16164,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -15363,6 +16179,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -15460,6 +16279,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -15471,6 +16294,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -15568,6 +16394,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -15579,6 +16409,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -15676,6 +16509,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -15687,6 +16524,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -15784,6 +16624,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -15795,6 +16639,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -15892,6 +16739,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -15903,6 +16754,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -16000,6 +16854,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -16011,6 +16869,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -16108,6 +16969,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -16119,6 +16984,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -16216,6 +17084,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -16227,6 +17099,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -16324,6 +17199,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -16335,6 +17214,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -16432,6 +17314,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -16443,6 +17329,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -16540,6 +17429,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -16551,6 +17444,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -16648,6 +17544,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -16659,6 +17559,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -16756,6 +17659,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -16767,6 +17674,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -16864,6 +17774,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -16875,6 +17789,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -16972,6 +17889,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -16983,6 +17904,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -17080,6 +18004,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -17091,6 +18019,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -17188,6 +18119,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -17199,6 +18134,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -17296,6 +18234,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -17307,6 +18249,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -17404,6 +18349,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -17415,6 +18364,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -17512,6 +18464,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -17523,6 +18479,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -17620,6 +18579,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -17631,6 +18594,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -17728,6 +18694,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -17739,6 +18709,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -17836,6 +18809,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -17847,6 +18824,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -17944,6 +18924,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -17955,6 +18939,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -18052,6 +19039,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -18063,6 +19054,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -18160,6 +19154,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -18171,6 +19169,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],
@@ -18268,6 +19269,10 @@
                                         0.30000001192092896,
                                         0.28999999165534973
                                     ],
+                                    "blend": 1,
+                                    "bumpMapFile": "../building_tests/textures/Concrete041C_1K-PNG_Displacement.png",
+                                    "bumpMapU": 1,
+                                    "bumpMapV": 1,
                                     "diffuse": [
                                         0.6000000238418579,
                                         0.6000000238418579,
@@ -18279,6 +19284,9 @@
                                         0.2,
                                         0.2
                                     ],
+                                    "textureFile": "../building_tests/textures/Concrete041C_1K-PNG_Color.png",
+                                    "textureU": 1,
+                                    "textureV": 1,
                                     "type": "cube"
                                 }
                             ],

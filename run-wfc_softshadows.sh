@@ -47,8 +47,8 @@ WFC_TESTS=(
 )
 
 # Render settings used for any .ini this script has to create
-CANVAS_W=400
-CANVAS_H=300
+CANVAS_W=1000
+CANVAS_H=800
 
 # ---------- Locate the executable (Release preferred, Debug as fallback) ----------
 find_qt_bin_windows() {
@@ -111,15 +111,20 @@ write_ini() {  # name -> creates template_inis/wfc/<name>.ini if it doesn't exis
     shadows = true
     reflect = false
     refract = false
-    texture = false
+    texture = true
+    texture-filter = bilinear
+    parallax = true
     parallel = true
-    super-sample = false
+    super-sample = true
     post-process = false
-    acceleration = false
+    acceleration = true
     depthoffield = false
+    motionblur = true
 
 [Settings]
-    samples-per-pixel = 1
+    samples-per-pixel = 64
+    super-sampler-pattern = stratified
+    intensity = 2
     maximum-recursive-depth = 4
 INI
   echo "  created $ini"
