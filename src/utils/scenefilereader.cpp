@@ -204,7 +204,8 @@ bool ScenefileReader::parseGlobalData(const QJsonObject &globalData) {
  */
 bool ScenefileReader::parseLightData(const QJsonObject &lightData, SceneNode *node) {
     QStringList requiredFields = {"type", "color"};
-    QStringList optionalFields = {"name", "attenuationCoeff", "direction", "penumbra", "angle"};
+    QStringList optionalFields = {"name", "attenuationCoeff", "direction", "penumbra", "angle",
+                                  "uvec", "vvec", "usteps", "vsteps", "jitter"};
     QStringList allFields = requiredFields + optionalFields;
     for (auto &field : lightData.keys()) {
         if (!allFields.contains(field)) {
@@ -363,11 +364,63 @@ bool ScenefileReader::parseLightData(const QJsonObject &lightData, SceneNode *no
         }
         light->angle = lightData["angle"].toDouble() * M_PI / 180.f;
     }
+    else if (lightType == "area") {
+        // Rectangular area light: the group transform places the corner,
+        // "uvec"/"vvec" are the full edge vectors, split into usteps x vsteps cells.
+        light->type = LightType::LIGHT_AREA;
+
+        auto readVec3 = [&](const char *field, glm::vec4 &out) -> bool {
+            if (!lightData.contains(field)) {
+                std::cout << "area light must contain field \"" << field << "\"" << std::endl;
+                return false;
+            }
+            QJsonArray a = lightData[field].toArray();
+            if (!lightData[field].isArray() || a.size() != 3 ||
+                !a[0].isDouble() || !a[1].isDouble() || !a[2].isDouble()) {
+                std::cout << "area light " << field << " must be an array of 3 floats" << std::endl;
+                return false;
+            }
+            out = glm::vec4(a[0].toDouble(), a[1].toDouble(), a[2].toDouble(), 0.f);
+            return true;
+        };
+        auto readSteps = [&](const char *field, int &out) -> bool {
+            out = 1;
+            if (!lightData.contains(field)) return true;          // optional, defaults to 1
+            if (!lightData[field].isDouble() || lightData[field].toInt() < 1) {
+                std::cout << "area light " << field << " must be an integer >= 1" << std::endl;
+                return false;
+            }
+            out = lightData[field].toInt();
+            return true;
+        };
+
+        if (!readVec3("uvec", light->uvec) || !readVec3("vvec", light->vvec)) return false;
+        if (!readSteps("usteps", light->usteps) || !readSteps("vsteps", light->vsteps)) return false;
+
+        light->jitter = false;
+        if (lightData.contains("jitter")) {
+            if (!lightData["jitter"].isBool()) {
+                std::cout << "area light jitter must be true or false" << std::endl;
+                return false;
+            }
+            light->jitter = lightData["jitter"].toBool();
+        }
+
+        // attenuation, same format as point lights (optional here, defaults to none)
+        if (lightData.contains("attenuationCoeff")) {
+            QJsonArray att = lightData["attenuationCoeff"].toArray();
+            if (!lightData["attenuationCoeff"].isArray() || att.size() != 3 ||
+                !att[0].isDouble() || !att[1].isDouble() || !att[2].isDouble()) {
+                std::cout << "area light attenuationCoeff must be an array of 3 floats" << std::endl;
+                return false;
+            }
+            light->function = glm::vec3(att[0].toDouble(), att[1].toDouble(), att[2].toDouble());
+        }
+    }
     else {
         std::cout << "unknown light type \"" << lightType << "\"" << std::endl;
         return false;
     }
-
     return true;
 }
 

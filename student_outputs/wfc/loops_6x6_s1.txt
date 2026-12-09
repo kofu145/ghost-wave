@@ -1,0 +1,9 @@
+preset: loops
++++||+
++++|+|
++||+++
+|++|++
+|++++|
++||||+
+solved: 1  valid: 1  restarts: 0  final seed: 1
+Wrote scenefile to "scenefiles/wfc/loops_6x6_s1.json"

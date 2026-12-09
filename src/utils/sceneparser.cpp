@@ -92,6 +92,17 @@ void SceneParser::DFSGraphTraverse(SceneNode *node, glm::mat4 ctm,
             direction.w = 0.0f;
             sceneLightData.dir = curr_ctm * direction;
         }
+        if (light->type == LightType::LIGHT_AREA) {
+            sceneLightData.usteps  = light->usteps;
+            sceneLightData.vsteps  = light->vsteps;
+            sceneLightData.samples = light->usteps * light->vsteps;
+            sceneLightData.jitter  = light->jitter;
+            sceneLightData.corner  = curr_ctm * glm::vec4(0.f, 0.f, 0.f, 1.f);
+            sceneLightData.uvec    = curr_ctm * glm::vec4(glm::vec3(light->uvec), 0.f) / float(light->usteps);
+            sceneLightData.vvec    = curr_ctm * glm::vec4(glm::vec3(light->vvec), 0.f) / float(light->vsteps);
+            sceneLightData.pos     = sceneLightData.corner
+                                 + 0.5f * (sceneLightData.uvec * float(light->usteps) + sceneLightData.vvec * float(light->vsteps));
+        }
         renderData.lights.push_back(sceneLightData);
     }
 

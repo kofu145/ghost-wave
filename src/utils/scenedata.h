@@ -10,6 +10,7 @@ enum class LightType {
     LIGHT_POINT,
     LIGHT_DIRECTIONAL,
     LIGHT_SPOT,
+    LIGHT_AREA
 };
 
 // Enum of the types of primitives that might be in the scene
@@ -54,6 +55,11 @@ struct SceneLight {
     float angle;    // Only applicable to spot lights, in RADIANS
 
     float width, height; // No longer supported (area lights)
+
+    // Area lights
+    glm::vec4 uvec, vvec;   // FULL edge vectors of the rectangle (w = 0)
+    int usteps, vsteps;     // number of cells along each edge
+    bool jitter;            // random point per cell (true) or cell centers (false)
 };
 
 // Struct which contains data for a single light with CTM applied
@@ -71,6 +77,13 @@ struct SceneLightData {
     float angle;    // Only applicable to spot lights, in RADIANS
 
     float width, height; // No longer supported (area lights)
+
+    //area lights
+    glm::vec4 corner;       // corner of the rectangle (w = 1)
+    glm::vec4 uvec, vvec;   // edge vectors of ONE cell (full edge / steps, w = 0)
+    int usteps, vsteps;
+    int samples;            // usteps * vsteps
+    bool jitter;
 };
 
 // Struct which contains data for the camera of a scene
