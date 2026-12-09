@@ -1,17 +1,12 @@
 #pragma once
 
-#include <vector>
 #include <string>
+#include <vector>
 
 #include <glm/glm.hpp>
 
 // Enum of the types of virtual lights that might be in the scene
-enum class LightType {
-    LIGHT_POINT,
-    LIGHT_DIRECTIONAL,
-    LIGHT_SPOT,
-    LIGHT_AREA
-};
+enum class LightType { LIGHT_POINT, LIGHT_DIRECTIONAL, LIGHT_SPOT, LIGHT_AREA };
 
 // Enum of the types of primitives that might be in the scene
 enum class PrimitiveType {
@@ -34,149 +29,164 @@ enum class TransformationType {
 using SceneColor = glm::vec4;
 
 // Struct which contains the global color coefficients of a scene.
-// These are multiplied with the object-specific materials in the lighting equation.
+// These are multiplied with the object-specific materials in the lighting
+// equation.
 struct SceneGlobalData {
-    float ka; // Ambient term
-    float kd; // Diffuse term
-    float ks; // Specular term
-    float kt; // Transparency; used for extra credit (refraction)
+        float ka; // Ambient term
+        float kd; // Diffuse term
+        float ks; // Specular term
+        float kt; // Transparency; used for extra credit (refraction)
 };
 
 // Struct which contains raw parsed data fro a single light
 struct SceneLight {
-    int id;
-    LightType type;
+        int id;
+        LightType type;
 
-    SceneColor color;
-    glm::vec3 function; // Attenuation function
-    glm::vec4 dir;      // Not applicable to point lights
+        SceneColor color;
+        glm::vec3 function; // Attenuation function
+        glm::vec4 dir;      // Not applicable to point lights
 
-    float penumbra; // Only applicable to spot lights, in RADIANS
-    float angle;    // Only applicable to spot lights, in RADIANS
+        float penumbra; // Only applicable to spot lights, in RADIANS
+        float angle;    // Only applicable to spot lights, in RADIANS
 
-    float width, height; // No longer supported (area lights)
+        float width, height; // No longer supported (area lights)
 
-    // Area lights
-    glm::vec4 uvec, vvec;   // FULL edge vectors of the rectangle (w = 0)
-    int usteps, vsteps;     // number of cells along each edge
-    bool jitter;            // random point per cell (true) or cell centers (false)
+        // Area lights
+        glm::vec4 uvec, vvec; // FULL edge vectors of the rectangle (w = 0)
+        int usteps, vsteps;   // number of cells along each edge
+        bool jitter; // random point per cell (true) or cell centers (false)
 };
 
 // Struct which contains data for a single light with CTM applied
 struct SceneLightData {
-    int id;
-    LightType type;
+        int id;
+        LightType type;
 
-    SceneColor color;
-    glm::vec3 function; // Attenuation function
+        SceneColor color;
+        glm::vec3 function; // Attenuation function
 
-    glm::vec4 pos; // Position with CTM applied (Not applicable to directional lights)
-    glm::vec4 dir; // Direction with CTM applied (Not applicable to point lights)
+        glm::vec4 pos; // Position with CTM applied (Not applicable to
+                       // directional lights)
+        glm::vec4
+            dir; // Direction with CTM applied (Not applicable to point lights)
 
-    float penumbra; // Only applicable to spot lights, in RADIANS
-    float angle;    // Only applicable to spot lights, in RADIANS
+        float penumbra; // Only applicable to spot lights, in RADIANS
+        float angle;    // Only applicable to spot lights, in RADIANS
 
-    float width, height; // No longer supported (area lights)
+        float width, height; // No longer supported (area lights)
 
-    //area lights
-    glm::vec4 corner;       // corner of the rectangle (w = 1)
-    glm::vec4 uvec, vvec;   // edge vectors of ONE cell (full edge / steps, w = 0)
-    int usteps, vsteps;
-    int samples;            // usteps * vsteps
-    bool jitter;
+        // area lights
+        glm::vec4 corner; // corner of the rectangle (w = 1)
+        glm::vec4 uvec,
+            vvec; // edge vectors of ONE cell (full edge / steps, w = 0)
+        int usteps, vsteps;
+        int samples; // usteps * vsteps
+        bool jitter;
 };
 
 // Struct which contains data for the camera of a scene
 struct SceneCameraData {
-    glm::vec4 pos;
-    glm::vec4 look;
-    glm::vec4 up;
+        glm::vec4 pos;
+        glm::vec4 look;
+        glm::vec4 up;
 
-    float heightAngle; // The height angle of the camera in RADIANS
+        float heightAngle; // The height angle of the camera in RADIANS
 
-    float aperture;    // Only applicable for depth of field
-    float focalLength; // Only applicable for depth of field
+        float aperture;    // Only applicable for depth of field
+        float focalLength; // Only applicable for depth of field
 };
 
 // Struct which contains data for texture mapping files
 struct SceneFileMap {
-    SceneFileMap() : isUsed(false) {}
+        SceneFileMap() : isUsed(false) {}
 
-    bool isUsed;
-    std::string filename;
+        bool isUsed;
+        std::string filename;
 
-    float repeatU;
-    float repeatV;
+        float repeatU;
+        float repeatV;
 
-    void clear()
-    {
-        isUsed = false;
-        repeatU = 0.0f;
-        repeatV = 0.0f;
-        filename = std::string();
-    }
+        void clear() {
+            isUsed = false;
+            repeatU = 0.0f;
+            repeatV = 0.0f;
+            filename = std::string();
+        }
 };
 
-// Struct which contains data for a material (e.g. one which might be assigned to an object)
+// Struct which contains data for a material (e.g. one which might be assigned
+// to an object)
 struct SceneMaterial {
-    SceneColor cAmbient;  // Ambient term
-    SceneColor cDiffuse;  // Diffuse term
-    SceneColor cSpecular; // Specular term
-    float shininess;      // Specular exponent
+        SceneColor cAmbient;  // Ambient term
+        SceneColor cDiffuse;  // Diffuse term
+        SceneColor cSpecular; // Specular term
+        float shininess;      // Specular exponent
 
-    SceneColor cReflective; // Used to weight contribution of reflected ray lighting (via multiplication)
+        SceneColor cReflective; // Used to weight contribution of reflected ray
+                                // lighting (via multiplication)
 
-    SceneColor cTransparent; // Transparency;        used for extra credit (refraction)
-    float ior;               // Index of refraction; used for extra credit (refraction)
+        SceneColor cTransparent; // Transparency;        used for extra credit
+                                 // (refraction)
+        float ior; // Index of refraction; used for extra credit (refraction)
 
-    SceneFileMap textureMap; // Used for texture mapping
-    float blend;             // Used for texture mapping
+        SceneFileMap textureMap; // Used for texture mapping
+        float blend;             // Used for texture mapping
 
-    SceneColor cEmissive; // Not used
-    SceneFileMap bumpMap; // Not used
+        SceneColor cEmissive; // Not used
+        SceneFileMap bumpMap; // Not used
 
-    void clear()
-    {
-        cAmbient = glm::vec4(0);
-        cDiffuse = glm::vec4(0);
-        cSpecular = glm::vec4(0);
-        shininess = 0;
+        void clear() {
+            cAmbient = glm::vec4(0);
+            cDiffuse = glm::vec4(0);
+            cSpecular = glm::vec4(0);
+            shininess = 0;
 
-        cReflective = glm::vec4(0);
+            cReflective = glm::vec4(0);
 
-        cTransparent = glm::vec4(0);
-        ior = 0;
+            cTransparent = glm::vec4(0);
+            ior = 0;
 
-        textureMap.clear();
-        blend = 0;
+            textureMap.clear();
+            blend = 0;
 
-        cEmissive = glm::vec4(0);
-        bumpMap.clear();
-    }
+            cEmissive = glm::vec4(0);
+            bumpMap.clear();
+        }
 };
 
 // Struct which contains data for a single primitive in a scene
 struct ScenePrimitive {
-    PrimitiveType type;
-    SceneMaterial material;
-    std::string meshfile; // Used for triangle meshes
+        PrimitiveType type;
+        SceneMaterial material;
+        std::string meshfile; // Used for triangle meshes
+        glm::vec3 motionDelta{0.0f};
 };
 
 // Struct which contains data for a transformation.
 struct SceneTransformation {
-    TransformationType type;
+        TransformationType type;
 
-    glm::vec3 translate; // Only applicable when translating. Defines t_x, t_y, and t_z, the amounts to translate by, along each axis.
-    glm::vec3 scale;     // Only applicable when scaling.     Defines s_x, s_y, and s_z, the amounts to scale by, along each axis.
-    glm::vec3 rotate;    // Only applicable when rotating.    Defines the axis of rotation; should be a unit vector.
-    float angle;         // Only applicable when rotating.    Defines the angle to rotate by in RADIANS, following the right-hand rule.
-    glm::mat4 matrix;    // Only applicable when transforming by a custom matrix. This is that custom matrix.
+        glm::vec3
+            translate; // Only applicable when translating. Defines t_x, t_y,
+                       // and t_z, the amounts to translate by, along each axis.
+        glm::vec3 scale;  // Only applicable when scaling.     Defines s_x, s_y,
+                          // and s_z, the amounts to scale by, along each axis.
+        glm::vec3 rotate; // Only applicable when rotating.    Defines the axis
+                          // of rotation; should be a unit vector.
+        float angle; // Only applicable when rotating.    Defines the angle to
+                     // rotate by in RADIANS, following the right-hand rule.
+        glm::mat4 matrix; // Only applicable when transforming by a custom
+                          // matrix. This is that custom matrix.
 };
 
-// Struct which represents a node in the scene graph/tree, to be parsed by the student's `SceneParser`.
+// Struct which represents a node in the scene graph/tree, to be parsed by the
+// student's `SceneParser`.
 struct SceneNode {
-    std::vector<SceneTransformation*> transformations; // Note the order of transformations described in lab 5
-    std::vector<ScenePrimitive*> primitives;
-    std::vector<SceneLight*> lights;
-    std::vector<SceneNode*> children;
+        std::vector<SceneTransformation *>
+            transformations; // Note the order of transformations described in
+                             // lab 5
+        std::vector<ScenePrimitive *> primitives;
+        std::vector<SceneLight *> lights;
+        std::vector<SceneNode *> children;
 };
