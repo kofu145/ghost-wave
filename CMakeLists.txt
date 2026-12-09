@@ -43,6 +43,7 @@ add_executable(${PROJECT_NAME}
 
   src/camera/camera.h
   src/raytracer/raytracer.h
+  src/raytracer/jitter.h
   src/raytracer/raytracescene.h
   src/utils/rgba.h
   src/utils/mippalette.h
@@ -58,6 +59,15 @@ add_executable(${PROJECT_NAME}
 
   src/utils/imagereader.h src/utils/imagereader.cpp
   src/utils/ini_utils.h src/utils/ini_utils.cpp
+
+  src/wfc/tileset.h
+  src/wfc/solver.h
+  src/wfc/cityexport.h
+  src/wfc/presets.h
+  src/wfc/presets.cpp
+  src/wfc/cityexport.cpp
+  src/wfc/solver.cpp
+  src/wfc/tileset.cpp
 
 )
 
