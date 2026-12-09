@@ -38,10 +38,7 @@ struct SurfaceTexture {
 
 // Building facades, picked at random per building; concrete for sidewalk slabs.
 static const SurfaceTexture kFacadeTextures[] = {
-    { "Facade017_1K-PNG_Color.png",  "Facade017_height_refined.png" },
-    { "others_0030_color_1k.jpg",    "others_0030_height_refined.png" },
-    { "Facade015_1K-PNG_Color.png",  "Facade015_height_refined.png" },
-    { "Facade003_1K-PNG_Color.png",  "Facade003_height_refined.png" },
+    { "Facade002_1K-PNG_Color.png",  "Facade002_height_refined.png" },
 };
 static const SurfaceTexture kConcreteTexture =
     { "Concrete041C_1K-PNG_Color.png", "Concrete041C_1K-PNG_Displacement.png" };
@@ -87,12 +84,15 @@ static QJsonObject glowBox(float tx, float ty, float tz,
 }
 
 // Neon colors, roughly matching Hong Kong street signs (red, green, amber, blue, magenta).
+// Very bright glow (hdr = false): each channel is clipped at 1, so the main channels are
+// ~400 and the others stay below 1 so the clipped color is the neon hue, not white. The huge
+// values also make partially covered pixels (edges, motion-blur streaks) saturate fully.
 static const float kNeon[][3] = {
-    { 1.6f, 0.20f, 0.10f },
-    { 0.25f, 1.5f, 0.35f },
-    { 1.6f, 1.00f, 0.15f },
-    { 0.30f, 0.50f, 1.7f },
-    { 1.4f, 0.20f, 1.5f },
+    { 400.f, 0.12f, 0.06f },   // red
+    { 0.15f, 400.f, 0.35f },   // green
+    { 400.f, 0.55f, 0.05f },   // amber
+    { 0.15f, 0.35f, 400.f },   // blue
+    { 400.f, 0.15f, 400.f },   // magenta
 };
 
 // One neon billboard on a building face: a dark backing panel, a glowing frame,
@@ -186,8 +186,8 @@ static const float kCarColors[][3] = {
     { 0.15f, 0.30f, 0.65f },   // blue
     { 0.55f, 0.57f, 0.60f },   // silver
 };
-static const float kHeadlight[3] = { 3.0f, 2.8f, 2.2f };   // warm white, bright enough to streak
-static const float kTaillight[3] = { 1.8f, 0.10f, 0.08f };  // red
+static const float kHeadlight[3] = { 400.f, 400.f, 380.f }; // white, bright enough to streak
+static const float kTaillight[3] = { 400.f, 0.08f, 0.05f }; // red
 
 // A simple car on a straight road tile: body, cabin, two headlights, two taillights.
 // alongZ: the road runs north-south (car moves along z), otherwise east-west (along x).
@@ -209,7 +209,7 @@ static void addCar(QJsonArray &children, bool alongZ, int dir, const CityParams 
     float lane = 0.1f * ts;
     float lateral = alongZ ? -dir * lane : dir * lane;   // x offset for N-S roads, z offset for E-W
 
-    float speed = (0.15f + 0.25f * U(rng)) * ts;         // distance moved during the exposure
+    float speed = (0.45f + 0.45f * U(rng)) * ts;         // distance moved during the exposure (long streaks)
     float along = (U(rng) - 0.5f) * 0.4f * ts - dir * speed / 2;   // keep the streak mostly on this tile
     glm::vec3 motion = alongZ ? glm::vec3(0, 0, dir * speed) : glm::vec3(dir * speed, 0, 0);
 
@@ -248,10 +248,83 @@ static void addCar(QJsonArray &children, bool alongZ, int dir, const CityParams 
     }
 }
 
+// Lit (yellow) windows in Facade002_1K-PNG_Color.png as { u0, top0, u1, top1 }:
+// u across the image left to right, "top" measured down from the image's top edge,
+// both in [0, 1]. Found by detecting the warm yellow window pixels in the texture.
+static const float kLitWindows[][4] = {
+    {0.1270f, 0.0029f, 0.1855f, 0.0977f}, {0.1270f, 0.1025f, 0.1855f, 0.1973f},
+    {0.5635f, 0.2031f, 0.6240f, 0.2969f}, {0.1885f, 0.4023f, 0.2490f, 0.4971f},
+    {0.3135f, 0.4023f, 0.3740f, 0.4971f}, {0.8770f, 0.4023f, 0.9355f, 0.4971f},
+    {0.5020f, 0.5029f, 0.5605f, 0.5977f}, {0.9395f, 0.5029f, 0.9980f, 0.5977f},
+    {0.0010f, 0.6025f, 0.0615f, 0.6973f}, {0.3135f, 0.6025f, 0.3740f, 0.6973f},
+    {0.3770f, 0.6025f, 0.4355f, 0.6973f}, {0.5020f, 0.6025f, 0.5605f, 0.6973f},
+    {0.5645f, 0.6025f, 0.6230f, 0.6973f}, {0.0010f, 0.7031f, 0.0615f, 0.7969f},
+    {0.6895f, 0.7031f, 0.7480f, 0.7969f}, {0.2520f, 0.8027f, 0.3105f, 0.8975f},
+    {0.6260f, 0.8027f, 0.6865f, 0.8975f}, {0.7520f, 0.8027f, 0.8105f, 0.8975f},
+    {0.8760f, 0.8027f, 0.9365f, 0.8975f}, {0.3760f, 0.9023f, 0.4365f, 0.9971f},
+    {0.6270f, 0.9023f, 0.6855f, 0.9971f}, {0.7510f, 0.9023f, 0.8115f, 0.9971f},
+    {0.8135f, 0.9023f, 0.8740f, 0.9971f},
+};
+
+// Cyberpunk window glow: blues and purples.
+static const float kWindowGlow[][3] = {
+    { 0.12f, 0.45f, 400.f },   // electric blue
+    { 0.05f, 0.85f, 400.f },   // cyan-blue
+    { 0.55f, 0.10f, 400.f },   // purple
+    { 0.85f, 0.10f, 400.f },   // magenta-purple
+};
+
+// Puts a thin glowing panel over every lit window of the facade texture, on all four
+// sides of a building (width x height x width, centered at the origin, base at y = 0).
+// Positions follow Cube::getUV, so the panels land exactly on the yellow windows:
+//   +z face: u = x + 0.5      -z face: u = 0.5 - x
+//   +x face: u = 0.5 - z      -x face: u = z + 0.5
+//   all sides: v = y + 0.5, and the texture repeats repeatV times up the building.
+static void addWindowGlow(QJsonArray &children, float width, float height, float repeatV,
+                          std::mt19937 &rng) {
+    std::uniform_int_distribution<int> pick(0, int(std::size(kWindowGlow)) - 1);
+    const float thick = 0.003f;
+    const float out = width / 2 + 0.002f + thick / 2;   // just outside the wall
+    const int repeats = int(repeatV);
+
+    for (int face = 0; face < 4; face++) {
+        for (int k = 0; k < repeats; k++) {
+            for (const auto &w : kLitWindows) {
+                // vertical: image "top" fraction -> height above the ground
+                float yTop = height * (1.f - (k + w[1]) / repeatV);
+                float yBot = height * (1.f - (k + w[3]) / repeatV);
+
+                // horizontal: u -> offset along this face
+                auto along = [&](float u) {
+                    switch (face) {
+                    case 0:  return (u - 0.5f) * width;   // +z face, runs along x
+                    case 1:  return (0.5f - u) * width;   // -z face, runs along x
+                    case 2:  return (0.5f - u) * width;   // +x face, runs along z
+                    default: return (u - 0.5f) * width;   // -x face, runs along z
+                    }
+                };
+                float a0 = along(w[0]), a1 = along(w[2]);
+                float aMid = (a0 + a1) / 2, aLen = std::abs(a1 - a0);
+                float y = (yTop + yBot) / 2, h = yTop - yBot;
+
+                const float *c = kWindowGlow[pick(rng)];
+                QJsonArray glow = vec3(c[0], c[1], c[2]);
+                switch (face) {
+                case 0: children.append(glowBox(aMid, y,  out, aLen, h, thick, glow)); break;
+                case 1: children.append(glowBox(aMid, y, -out, aLen, h, thick, glow)); break;
+                case 2: children.append(glowBox( out, y, aMid, thick, h, aLen, glow)); break;
+                default: children.append(glowBox(-out, y, aMid, thick, h, aLen, glow)); break;
+                }
+            }
+        }
+    }
+}
+
 // One group per cell: translate to the cell, rotate by tile rotation, then children.
 static QJsonObject tileGroup(const Tile &tile, int x, int z,
                              const CityParams &p, std::mt19937 &rng, std::mt19937 &texRng,
-                             std::mt19937 &signRng, std::mt19937 &carRng) {
+                             std::mt19937 &signRng, std::mt19937 &carRng,
+                             std::mt19937 &windowRng) {
     QJsonObject group;
     group["translate"] = vec3(x * p.tileSize, 0, z * p.tileSize);
     // group["rotate"]    = QJsonArray{ 0, 1, 0, -90.0f * tile.rotation };  // check sign convention + sockets encode rotation
@@ -316,6 +389,9 @@ static QJsonObject tileGroup(const Tile &tile, int x, int z,
         children.append(withTexture(box(0, height / 2, 0, width, height, width, vec3(0.8f, 0.75f, 0.7f)),
                                     p.texturePath, facade, 1.f, repeatV));
 
+        // Glowing blue/purple panels over the texture's lit windows
+        addWindowGlow(children, width, height, repeatV, windowRng);
+
         // Plain gray roof: a thin untextured cap covering the textured top face.
         // Slightly wider than the building so its edges hide the facade's top edge.
         const float cap = 0.01f;
@@ -349,11 +425,12 @@ bool exportScenefile(const Solver &solver, const Tileset &tiles,
     // ...and another for billboards, so they don't change heights or textures either
     std::mt19937 signRng(params.seed ^ 0x9e3779b9u);
     std::mt19937 carRng(params.seed ^ 0x85ebca6bu);
+    std::mt19937 windowRng(params.seed ^ 0xc2b2ae35u);
     QJsonArray groups;
     for (int z = 0; z < solver.depth(); z++)
         for (int x = 0; x < solver.width(); x++) {
             int t = solver.tileAt(x, z);
-            if (t >= 0) groups.append(tileGroup(tiles.tile(t), x, z, params, rng, texRng, signRng, carRng));
+            if (t >= 0) groups.append(tileGroup(tiles.tile(t), x, z, params, rng, texRng, signRng, carRng, windowRng));
         }
 
     QJsonObject root;
@@ -361,7 +438,7 @@ bool exportScenefile(const Solver &solver, const Tileset &tiles,
 
     // Required by ScenefileReader
     QJsonObject global;
-    global["ambientCoeff"]  = 0.3;
+    global["ambientCoeff"]  = 0.12;   // low ambient: night
     global["diffuseCoeff"]  = 0.6;
     global["specularCoeff"] = 0.3;
     root["globalData"] = global;
@@ -371,8 +448,13 @@ bool exportScenefile(const Solver &solver, const Tileset &tiles,
     float cz = 0.5f * (solver.depth() - 1) * params.tileSize;
     float span = std::max(solver.width(), solver.depth()) * params.tileSize;
     QJsonObject camera;
-    camera["position"]    = vec3(cx + 0.9f * span, 0.8f * span, cz + 0.9f * span);
-    camera["focus"]       = vec3(cx, 0, cz);
+    // Lower, more street-level angle; looks at mid-building height rather than the ground
+    camera["position"]    = vec3(cx + 0.9f * span, 0.3f * span, cz + 0.9f * span);
+    camera["focus"]       = vec3(cx, 0.4f * params.tileSize, cz);
+    // Depth of field (used when the .ini has depthoffield = true):
+    // focalLength = distance that is in sharp focus, aperture = lens size (bigger = blurrier)
+    camera["focalLength"] = 10.0;
+    camera["aperture"]    = 0.1;
     camera["up"]          = vec3(0, 1, 0);
     camera["heightAngle"] = 45.0;
     root["cameraData"] = camera;
@@ -380,8 +462,8 @@ bool exportScenefile(const Solver &solver, const Tileset &tiles,
     // Placeholder light so the city renders now; swap for your area light later
     QJsonObject sun;
     sun["type"]      = "directional";
-    sun["color"]     = vec3(1.0f, 0.95f, 0.85f);   // brightness scaled by .ini "intensity"
-    sun["direction"] = vec3(-1.0f, -2.0f, -0.6f);
+    sun["color"]     = vec3(0.35f, 0.42f, 0.65f);   // cool, dim moonlight (also scaled by .ini "intensity")
+    sun["direction"] = vec3(-0.6f, -1.5f, -0.4f);
     QJsonObject lightGroup;
     lightGroup["lights"] = QJsonArray{ sun };
 

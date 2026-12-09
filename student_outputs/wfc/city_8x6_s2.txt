@@ -1,9 +1,9 @@
 preset: default
-b||b||+X
-+XTb||||
-|TX|T|++
-TXT|T|bb
-|X|TXX||
-b|BTT|bB
+|+||||X|
+|BBBbB|b
+X|||||X|
++|||||TB
+bbBb#bT|
+bbB#BbT+
 solved: 1  valid: 1  restarts: 0  final seed: 2
 Wrote scenefile to "scenefiles/wfc/city_8x6_s2.json"

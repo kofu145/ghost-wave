@@ -68,14 +68,13 @@ Tileset Tileset::makeCityTileset() {
     const S R = S::ROAD, W = S::SIDEWALK;
     Tileset ts;
     //            kind                     name          glyph  sockets N  E  S  W    weight
-    ts.addTile(TileKind::ROAD_STRAIGHT, "road_straight", '|', { R, W, R, W }, 3.0f);
-    ts.addTile(TileKind::ROAD_CORNER,   "road_corner",   '+', { R, R, W, W }, 0.5f);
-    ts.addTile(TileKind::ROAD_T,        "road_t",        'T', { R, R, R, W }, 1.0f);
-    ts.addTile(TileKind::ROAD_CROSS,    "road_cross",    'X', { R, R, R, R }, 1.5f, false);
+    ts.addTile(TileKind::ROAD_STRAIGHT, "road_straight", '|', { R, W, R, W }, 2.0f);
+    ts.addTile(TileKind::ROAD_CORNER,   "road_corner",   '+', { R, R, W, W }, 0.2f);
+    ts.addTile(TileKind::ROAD_T,        "road_t",        'T', { R, R, R, W }, 0.25f);
+    ts.addTile(TileKind::ROAD_CROSS,    "road_cross",    'X', { R, R, R, R }, 0.75f, false);
     ts.addTile(TileKind::ROAD_END,      "road_end",      'o', { R, W, W, W }, 0.05f);
-    ts.addTile(TileKind::BUILDING,      "building",      'b', { W, W, W, W }, 4.0f, false);
-    ts.addTile(TileKind::TOWER,         "tower",         'B', { W, W, W, W }, 1.0f, false);
-    // No parks in the city tileset (removed for the final renders)
+    ts.addTile(TileKind::BUILDING,      "building",      'b', { W, W, W, W }, 5.0f, false);
+    ts.addTile(TileKind::TOWER,         "tower",         'B', { W, W, W, W }, 3.0f, false);
     ts.addTile(TileKind::PLAZA,         "plaza",         '#', { W, W, W, W }, 0.3f, false);
     ts.buildCompatibility();
     return ts;

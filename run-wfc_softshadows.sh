@@ -118,13 +118,15 @@ write_ini() {  # name -> creates template_inis/wfc/<name>.ini if it doesn't exis
     super-sample = true
     post-process = false
     acceleration = true
-    depthoffield = false
+    depthoffield = true
     motionblur = true
+    hdr = true
 
 [Settings]
-    samples-per-pixel = 64
-    super-sampler-pattern = stratified
-    intensity = 2
+    samples-per-pixel = 256
+    super-sampler-pattern = halton
+    intensity = 0.4
+    exposure = 3
     maximum-recursive-depth = 4
 INI
   echo "  created $ini"

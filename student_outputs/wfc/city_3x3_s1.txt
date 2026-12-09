@@ -1,6 +1,6 @@
 preset: default
-|Bb
-|bB
-Tbb
+|BB
+TbB
++bb
 solved: 1  valid: 1  restarts: 0  final seed: 1
 Wrote scenefile to "scenefiles/wfc/city_3x3_s1.json"

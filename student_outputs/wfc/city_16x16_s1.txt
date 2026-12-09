@@ -1,19 +1,19 @@
 preset: default
-|+|bbbbbBB|b+XX|
-bB|BbbboTTXT|TX|
-bB|bbbbb||||BbT|
-bb|bbbbb||||bB|b
-bb|bbbbb|TXX||X|
-#b|b#bbb+XXX|TX|
-||X||+b#b|||bTT|
-Bb|Bb|bbB|||b|Bb
-b#|bb|bbb|||b|Bb
-||X||TbBbTXX|X+b
-b#|Bb|BBb|||B++b
-|TX||X||+|||bbbb
-|XT+b|b#|TXX||||
-|X|X|X||TTXX|T||
-|X|Tb|bbbb||b|bb
-b|b|b|bbbb|T|X||
+|||||||||+bBBbBb
+BBbBbBB#b|bbbbbB
+BBbbBBbbb|bbbBbb
+bbbbbBBbb|bBbBBb
+bBbbBbbbb|bbbbbB
+#bbBBBbbb|bbB#bb
+bbbbobbbb|bBbbbb
+BbBb|bBBB|bBbbbb
+b#bB|#b#b|bbbBbB
+bbbb|bbbb|BBbbbB
+|T||X|+BB|bBbBbB
+|Tbb|boBb|bBBbbb
+|TBB|bbbb|bbbbBb
+|X||T||ob|bbbBbb
+|X|||||||+bbbbBb
+b|BbbbBBbBB#bbBb
 solved: 1  valid: 1  restarts: 0  final seed: 1
 Wrote scenefile to "scenefiles/wfc/city_16x16_s1.json"

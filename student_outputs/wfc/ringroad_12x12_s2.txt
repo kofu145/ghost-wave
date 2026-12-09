@@ -1,15 +1,15 @@
 preset: ringroad
-+|||T||||||+
-|##b|bbbbBb|
-|Bb+X||+#bb|
-|bb|+T+|Bbb|
-|bb|b|||bbb|
-T|TT|+||Bbb|
-|bT+Bb||bbb|
-|b||#B||bbb|
-|b||BB|T|||T
-|b|+||T|Bbb|
-|b|bbb++bb#|
-+|T||||||||+
++||||||||||+
+|BB#bbbbbbb|
+|BBbbbbBbbb|
+|Bb+|||+##B|
+|Bb+|+b|bbb|
+|bbBB+o|bbb|
+|+|||||TbBb|
+|+||||T+BBb|
+|bbBbB|Bbbb|
+|bbbbb|BBBB|
+|bBbbbobbbb|
++||||||||||+
 solved: 1  valid: 1  restarts: 0  final seed: 2
 Wrote scenefile to "scenefiles/wfc/ringroad_12x12_s2.json"
