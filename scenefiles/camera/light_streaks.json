@@ -1,0 +1,127 @@
+{
+    "name": "light_streaks",
+    "globalData": {
+        "ambientCoeff": 0.0,
+        "diffuseCoeff": 0.0,
+        "specularCoeff": 0.0,
+        "transparentCoeff": 0.0
+    },
+    "cameraData": {
+        "position": [
+            0.0,
+            0.0,
+            8.0
+        ],
+        "up": [
+            0.0,
+            1.0,
+            0.0
+        ],
+        "focus": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "heightAngle": 35.0,
+        "focalLength": 8.0,
+        "aperture": 0.0
+    },
+    "groups": [
+        {
+            "translate": [
+                -2.5,
+                1.0,
+                0.0
+            ],
+            "scale": [
+                0.2,
+                0.2,
+                0.2
+            ],
+            "primitives": [
+                {
+                    "type": "sphere",
+                    "diffuse": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "emissive": [
+                        40.0,
+                        12.0,
+                        1.0
+                    ],
+                    "motionDelta": [
+                        5.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                -2.5,
+                -1.0,
+                0.0
+            ],
+            "scale": [
+                0.2,
+                0.2,
+                0.2
+            ],
+            "primitives": [
+                {
+                    "type": "sphere",
+                    "diffuse": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "emissive": [
+                        1.0,
+                        12.0,
+                        40.0
+                    ],
+                    "motionDelta": [
+                        5.0,
+                        1.5,
+                        0.0
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                0.0,
+                -1.5,
+                0.0
+            ],
+            "scale": [
+                0.2,
+                0.2,
+                0.2
+            ],
+            "primitives": [
+                {
+                    "type": "sphere",
+                    "diffuse": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "emissive": [
+                        4.0,
+                        4.0,
+                        4.0
+                    ],
+                    "motionDelta": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            ]
+        }
+    ]
+}

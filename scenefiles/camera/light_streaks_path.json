@@ -1,0 +1,296 @@
+{
+    "name": "highway_streaks",
+    "globalData": {
+        "ambientCoeff": 0.7,
+        "diffuseCoeff": 0.0,
+        "specularCoeff": 0.0,
+        "transparentCoeff": 0.0
+    },
+    "cameraData": {
+        "position": [
+            0.0,
+            5.5,
+            12.0
+        ],
+        "up": [
+            0.0,
+            1.0,
+            0.0
+        ],
+        "focus": [
+            0.0,
+            0.0,
+            -22.0
+        ],
+        "heightAngle": 40.0,
+        "focalLength": 30.0,
+        "aperture": 0.0
+    },
+    "groups": [
+        {
+            "translate": [
+                0.0,
+                -0.05,
+                -48.0
+            ],
+            "scale": [
+                10.0,
+                0.1,
+                120.0
+            ],
+            "primitives": [
+                {
+                    "type": "cube",
+                    "ambient": [
+                        0.045,
+                        0.045,
+                        0.055
+                    ],
+                    "diffuse": [
+                        0.1,
+                        0.1,
+                        0.1
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                0.0,
+                0.005,
+                -48.0
+            ],
+            "scale": [
+                0.15,
+                0.01,
+                120.0
+            ],
+            "primitives": [
+                {
+                    "type": "cube",
+                    "ambient": [
+                        0.25,
+                        0.25,
+                        0.22
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                -4.0,
+                0.45,
+                8.0
+            ],
+            "scale": [
+                0.12,
+                0.12,
+                1.5
+            ],
+            "primitives": [
+                {
+                    "type": "sphere",
+                    "emissive": [
+                        400.0,
+                        15.0,
+                        2.0
+                    ],
+                    "motionDelta": [
+                        0.0,
+                        0.0,
+                        -108.0
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                -3.4,
+                0.45,
+                8.0
+            ],
+            "scale": [
+                0.12,
+                0.12,
+                1.5
+            ],
+            "primitives": [
+                {
+                    "type": "sphere",
+                    "emissive": [
+                        400.0,
+                        25.0,
+                        3.0
+                    ],
+                    "motionDelta": [
+                        0.0,
+                        0.0,
+                        -108.0
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                -2.2,
+                0.35,
+                5.0
+            ],
+            "scale": [
+                0.08,
+                0.08,
+                1.8
+            ],
+            "primitives": [
+                {
+                    "type": "sphere",
+                    "emissive": [
+                        500.0,
+                        50.0,
+                        3.0
+                    ],
+                    "motionDelta": [
+                        0.0,
+                        0.0,
+                        -95.0
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                -1.6,
+                0.35,
+                5.0
+            ],
+            "scale": [
+                0.08,
+                0.08,
+                1.8
+            ],
+            "primitives": [
+                {
+                    "type": "sphere",
+                    "emissive": [
+                        500.0,
+                        40.0,
+                        2.0
+                    ],
+                    "motionDelta": [
+                        0.0,
+                        0.0,
+                        -95.0
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                4.0,
+                0.5,
+                -100.0
+            ],
+            "scale": [
+                0.15,
+                0.15,
+                1.5
+            ],
+            "primitives": [
+                {
+                    "type": "sphere",
+                    "emissive": [
+                        500.0,
+                        450.0,
+                        320.0
+                    ],
+                    "motionDelta": [
+                        0.0,
+                        0.0,
+                        108.0
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                3.4,
+                0.5,
+                -100.0
+            ],
+            "scale": [
+                0.15,
+                0.15,
+                1.5
+            ],
+            "primitives": [
+                {
+                    "type": "sphere",
+                    "emissive": [
+                        500.0,
+                        450.0,
+                        320.0
+                    ],
+                    "motionDelta": [
+                        0.0,
+                        0.0,
+                        108.0
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                2.2,
+                0.4,
+                -90.0
+            ],
+            "scale": [
+                0.1,
+                0.1,
+                1.8
+            ],
+            "primitives": [
+                {
+                    "type": "sphere",
+                    "emissive": [
+                        350.0,
+                        400.0,
+                        500.0
+                    ],
+                    "motionDelta": [
+                        0.0,
+                        0.0,
+                        98.0
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                1.6,
+                0.4,
+                -90.0
+            ],
+            "scale": [
+                0.1,
+                0.1,
+                1.8
+            ],
+            "primitives": [
+                {
+                    "type": "sphere",
+                    "emissive": [
+                        350.0,
+                        400.0,
+                        500.0
+                    ],
+                    "motionDelta": [
+                        0.0,
+                        0.0,
+                        98.0
+                    ]
+                }
+            ]
+        }
+    ]
+}

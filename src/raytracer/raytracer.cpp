@@ -533,7 +533,8 @@ glm::vec3 RayTracer::shade(const WorldHit &hit, const Ray &ray,
     glm::vec3 viewDirection = -glm::normalize(ray.direction);
 
     // ambient!!
-    glm::vec3 color = global.ka * glm::vec3(material.cAmbient);
+    glm::vec3 color = global.ka * glm::vec3(material.cAmbient) +
+                      glm::vec3(material.cEmissive);
 
     // TODO: tex map & bump map probably here?
     float u = hit.uv.x;
