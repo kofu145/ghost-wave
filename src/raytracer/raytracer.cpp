@@ -325,6 +325,44 @@ glm::vec3 RayTracer::shade(const WorldHit &hit, const Ray &ray,
 
     auto [pU, pV] = hit.object->geometry->getSurfaceDerivative(hit.localPosition);
 
+    if (m_config.enableParallax && material.bumpMap.isUsed) {
+        glm::vec3 surfaceCross = glm::cross(pU,pV);
+        float normLength = glm::length(surfaceCross);
+
+        if (normLength  >1e-6) {
+            //unit surface axes
+            glm::vec3 tangent = glm::normalize(pU);
+            glm::vec3 surfaceNormal = surfaceCross/normLength;
+
+            glm::vec3 bitangent =glm::normalize(pV);
+
+            //obj space to tangent space matrix
+            glm::mat3 TBN = glm::transpose(glm::mat3(tangent,bitangent,surfaceNormal));
+
+            //obj space to math surface axes
+            glm::vec3 viewDirObj = glm::normalize(glm::vec3(hit.object->worldToObject * glm::vec4(viewDirection, 0.0f)));
+
+            glm::vec3 viewDir = TBN * viewDirObj;
+
+            const TextureImage* parallaxTexture = &scene.getTextureTable().at(material.bumpMap.filename);
+
+            float height = sampleHeight(parallaxTexture, u, v, material.bumpMap.repeatU, material.bumpMap.repeatV);
+
+            float depth = 1.0f - height;
+
+            float heightScale = 0.04f;
+
+            if (std::abs(viewDir[2]) > 1e-4f) {
+                //offset from LearnOpenGL
+                glm::vec2 offset = glm::vec2(viewDir[0], viewDir[1])/viewDir[2] * (depth * heightScale);
+
+                //offset uv coords for color and bump sampling
+                u -= offset[0]/glm::length(pU);
+                v -= offset.y/glm::length(pV);
+            }
+        }
+    }
+
     //default to material diffuse
     glm::vec3 diffuseColor = glm::vec3(material.cDiffuse);
 

@@ -36,6 +36,7 @@ class RayTracer {
                     SuperSamplerPattern::Grid;
                 bool onlyRenderNormals = false;
                 bool enableMipMapping = false;
+                bool enableParallax = false;
         };
         RayTracer(Config config);
 

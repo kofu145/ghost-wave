@@ -73,7 +73,7 @@ int main(int argc, char *argv[])
     rtConfig.onlyRenderNormals   = settings.value("Settings/only-render-normals").toBool();
 
     rtConfig.enableMipMapping = settings.value("Feature/mipmapping").toBool();
-
+    rtConfig.enableParallax = settings.value("Feature/parallax").toBool();
     if (rtConfig.textureFilterType == TextureFilterType::Trilinear && !rtConfig.enableMipMapping) {
         std::cerr << "Error: Trilinear filtering requires mip-mapping." << std::endl;
         a.exit(1);
