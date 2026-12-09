@@ -1,22 +1,24 @@
-#include <QCoreApplication>
 #include <QCommandLineParser>
+#include <QCoreApplication>
 #include <QImage>
 #include <QtCore>
 
-#include <iostream>
-#include "utils/ini_utils.h"
-#include "utils/sceneparser.h"
 #include "raytracer/raytracer.h"
 #include "raytracer/raytracescene.h"
-#include "wfc/solver.h"
+#include "utils/ini_utils.h"
+#include "utils/sceneparser.h"
 #include "wfc/cityexport.h"
 #include "wfc/presets.h"
+#include "wfc/solver.h"
+#include <iostream>
 
 // Usage: projects_ray --wfc <width> <depth> <seed> <output.json> [preset]
 // Presets are listed in wfc/presets.h (default if omitted).
 static int runWfc(const QStringList &args) {
     if (args.size() != 6 && args.size() != 7) {
-        std::cerr << "Usage: --wfc <width> <depth> <seed> <output.json> [preset]" << std::endl;
+        std::cerr
+            << "Usage: --wfc <width> <depth> <seed> <output.json> [preset]"
+            << std::endl;
         return 1;
     }
     int w = args[2].toInt(), d = args[3].toInt();
@@ -26,7 +28,8 @@ static int runWfc(const QStringList &args) {
 
     if (!wfc::isPreset(preset)) {
         std::cerr << "Unknown preset \"" << preset << "\". Options:";
-        for (const auto &n : wfc::presetNames()) std::cerr << " " << n;
+        for (const auto &n : wfc::presetNames())
+            std::cerr << " " << n;
         std::cerr << std::endl;
         return 1;
     }
@@ -37,15 +40,14 @@ static int runWfc(const QStringList &args) {
     bool ok = solver.run();
 
     std::cout << "preset: " << preset << "\n"
-              << solver.toAscii()
-              << "solved: " << ok
+              << solver.toAscii() << "solved: " << ok
               << "  valid: " << solver.validate()
               << "  restarts: " << solver.restarts()
               << "  final seed: " << solver.finalSeed() << std::endl;
 
     if (!ok) {
         std::cout << "No solution found; scenefile not written." << std::endl;
-        return 0;   // a reported failure is an expected outcome for some tests
+        return 0; // a reported failure is an expected outcome for some tests
     }
 
     wfc::CityParams params;
@@ -58,11 +60,11 @@ static int runWfc(const QStringList &args) {
     return 0;
 }
 
-int main(int argc, char *argv[])
-{
+int main(int argc, char *argv[]) {
     QCoreApplication a(argc, argv);
 
-    // WFC city generation mode (checked before QCommandLineParser, which rejects unknown options)
+    // WFC city generation mode (checked before QCommandLineParser, which
+    // rejects unknown options)
     if (a.arguments().size() > 1 && a.arguments()[1] == "--wfc") {
         return runWfc(a.arguments());
     }
@@ -74,12 +76,14 @@ int main(int argc, char *argv[])
 
     auto positionalArgs = parser.positionalArguments();
     if (positionalArgs.size() != 1) {
-        std::cerr << "Not enough arguments. Please provide a path to a config file (.ini) as a command-line argument." << std::endl;
+        std::cerr << "Not enough arguments. Please provide a path to a config "
+                     "file (.ini) as a command-line argument."
+                  << std::endl;
         a.exit(1);
         return 1;
     }
 
-    QSettings settings( positionalArgs[0], QSettings::IniFormat );
+    QSettings settings(positionalArgs[0], QSettings::IniFormat);
     QString iScenePath = settings.value("IO/scene").toString();
     QString oImagePath = settings.value("IO/output").toString();
 
@@ -87,7 +91,8 @@ int main(int argc, char *argv[])
     bool success = SceneParser::parse(iScenePath.toStdString(), metaData);
 
     if (!success) {
-        std::cerr << "Error loading scene: \"" << iScenePath.toStdString() << "\"" << std::endl;
+        std::cerr << "Error loading scene: \"" << iScenePath.toStdString()
+                  << "\"" << std::endl;
         a.exit(1);
         return 1;
     }
@@ -104,39 +109,58 @@ int main(int argc, char *argv[])
 
     // Setting up the raytracer
     RayTracer::Config rtConfig{};
-    rtConfig.enableShadow        = settings.value("Feature/shadows").toBool();
-    rtConfig.enableReflection    = settings.value("Feature/reflect").toBool();
-    rtConfig.enableRefraction    = settings.value("Feature/refract").toBool();
+    rtConfig.enableShadow = settings.value("Feature/shadows").toBool();
+    rtConfig.enableReflection = settings.value("Feature/reflect").toBool();
+    rtConfig.enableRefraction = settings.value("Feature/refract").toBool();
 
     rtConfig.enableTextureMap = settings.value("Feature/texture").toBool();
 
     if (rtConfig.enableTextureMap)
-        rtConfig.textureFilterType = IniUtils::textureFilterTypeFromString(settings.value("Feature/texture-filter").toString());
+        rtConfig.textureFilterType = IniUtils::textureFilterTypeFromString(
+            settings.value("Feature/texture-filter").toString());
 
-    rtConfig.enableParallelism   = settings.value("Feature/parallel").toBool();
+    rtConfig.enableParallelism = settings.value("Feature/parallel").toBool();
 
-    rtConfig.enableSuperSample   = settings.value("Feature/super-sample").toBool();
+    rtConfig.enableSuperSample =
+        settings.value("Feature/super-sample").toBool();
     if (settings.contains("Settings/samples-per-pixel"))
-        rtConfig.samplesPerPixel = settings.value("Settings/samples-per-pixel").toInt();
+        rtConfig.samplesPerPixel =
+            settings.value("Settings/samples-per-pixel").toInt();
     if (settings.contains("Settings/super-sampler-pattern"))
-        rtConfig.superSamplerPattern = IniUtils::superSamplerPatternFromString(settings.value("Settings/super-sampler-pattern").toString());
+        rtConfig.superSamplerPattern = IniUtils::superSamplerPatternFromString(
+            settings.value("Settings/super-sampler-pattern").toString());
+    rtConfig.exposure = settings.value("Settings/exposure", 1.0f).toFloat();
 
-    rtConfig.enableAcceleration  = settings.value("Feature/acceleration").toBool();
-    rtConfig.enableDepthOfField  = settings.value("Feature/depthoffield").toBool();
-    rtConfig.maxRecursiveDepth   = settings.value("Settings/maximum-recursive-depth").toInt();
-    rtConfig.onlyRenderNormals   = settings.value("Settings/only-render-normals").toBool();
+    rtConfig.intensity = settings.value("Settings/intensity", 1.0f).toFloat();
+    rtConfig.enableAcceleration =
+        settings.value("Feature/acceleration").toBool();
+    rtConfig.enableDepthOfField =
+        settings.value("Feature/depthoffield").toBool();
+    rtConfig.maxRecursiveDepth =
+        settings.value("Settings/maximum-recursive-depth").toInt();
+    rtConfig.exposure = settings.value("Settings/exposure", 1.0f).toFloat();
+    rtConfig.intensity = settings.value("Settings/intensity", 1.0f).toFloat();
+    rtConfig.enableHDR = settings.value("Feature/hdr", false).toBool();
+    rtConfig.enableMotionBlur =
+        settings.value("Feature/motionblur", false).toBool();
+    rtConfig.enableGammaCorrection =
+        settings.value("Feature/gamma", false).toBool();
+    rtConfig.onlyRenderNormals =
+        settings.value("Settings/only-render-normals").toBool();
 
     rtConfig.enableMipMapping = settings.value("Feature/mipmapping").toBool();
     rtConfig.enableParallax = settings.value("Feature/parallax").toBool();
-    if (rtConfig.textureFilterType == TextureFilterType::Trilinear && !rtConfig.enableMipMapping) {
-        std::cerr << "Error: Trilinear filtering requires mip-mapping." << std::endl;
+    if (rtConfig.textureFilterType == TextureFilterType::Trilinear &&
+        !rtConfig.enableMipMapping) {
+        std::cerr << "Error: Trilinear filtering requires mip-mapping."
+                  << std::endl;
         a.exit(1);
         return 1;
     }
 
-    RayTracer raytracer{ rtConfig };
+    RayTracer raytracer{rtConfig};
 
-    RayTraceScene rtScene{ width, height, metaData };
+    RayTraceScene rtScene{width, height, metaData};
 
     // Note that we're passing `data` as a pointer (to its first element)
     // Recall from Lab 1 that you can access its elements like this: `data[i]`
@@ -148,9 +172,11 @@ int main(int argc, char *argv[])
         success = image.save(oImagePath, "PNG");
     }
     if (success) {
-        std::cout << "Saved rendered image to \"" << oImagePath.toStdString() << "\"" << std::endl;
+        std::cout << "Saved rendered image to \"" << oImagePath.toStdString()
+                  << "\"" << std::endl;
     } else {
-        std::cerr << "Error: failed to save image to \"" << oImagePath.toStdString() << "\"" << std::endl;
+        std::cerr << "Error: failed to save image to \""
+                  << oImagePath.toStdString() << "\"" << std::endl;
     }
 
     a.exit();

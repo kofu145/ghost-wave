@@ -1,8 +1,8 @@
 #pragma once
 
+#include "raytracer/jitter.h"
 #include "utils/ini_utils.h"
 #include "utils/rgba.h"
-#include "raytracer/jitter.h"
 #include <glm/glm.hpp>
 #include <limits>
 
@@ -36,8 +36,13 @@ class RayTracer {
                 SuperSamplerPattern superSamplerPattern =
                     SuperSamplerPattern::Grid;
                 bool onlyRenderNormals = false;
+                bool enableMotionBlur = false;
                 bool enableMipMapping = false;
                 bool enableParallax = false;
+                bool enableHDR = false;
+                bool enableGammaCorrection = false;
+                float exposure = 1.0f;
+                float intensity = 1.0f;
         };
         RayTracer(Config config);
 
@@ -54,18 +59,18 @@ class RayTracer {
         struct CameraFrame {
                 glm::mat4 inverseView;
                 glm::vec3 origin;
-
                 float planeWidth;
                 float planeHeight;
-
                 int width;
                 int height;
+                float focusDistance;
+                float lensRadius;
         };
 
         CameraFrame makeCameraFrame(const RayTraceScene &scene) const;
 
         Ray generatePrimaryRay(const CameraFrame &frame, float pixelX,
-                               float pixelY) const;
+                               float pixelY, int sampleIndex) const;
 
         glm::vec3 renderPixel(int row, int col, const CameraFrame &frame,
                               const RayTraceScene &scene, Jitter &jitter) const;
@@ -88,18 +93,23 @@ class RayTracer {
 
         bool isShadowed(const WorldHit &hit, const glm::vec3 &normal,
                         const glm::vec3 &lightDirection,
-                        const SceneLightData &light,
-                        const RayTraceScene &scene) const;
+                        const SceneLightData &light, const RayTraceScene &scene,
+                        float rayTime) const;
 
         glm::vec3 reflectionContribution(const WorldHit &hit, const Ray &ray,
-                                         const RayTraceScene &scene,
-                                         int depth, Jitter &jitter) const;
+                                         const RayTraceScene &scene, int depth,
+                                         Jitter &jitter) const;
 
         // Shadow ray from the hit (offset along normal) to a specific point.
         bool isOccludedTowards(const WorldHit &hit, const glm::vec3 &normal,
-                               const glm::vec3 &target, const RayTraceScene &scene) const;
+                               const glm::vec3 &target,
+                               const RayTraceScene &scene, float rayTime) const;
 
-        // Fraction of the light reaching the hit: 0/1 for point/spot/directional, visible cells / total for area.
-        float intensityAt(const WorldHit &hit, const glm::vec3 &normal, const glm::vec3 &lightDirection,
-                          const SceneLightData &light, const RayTraceScene &scene, Jitter &jitter) const;
+        // Fraction of the light reaching the hit: 0/1 for
+        // point/spot/directional, visible cells / total for area.
+        float intensityAt(const WorldHit &hit, const glm::vec3 &normal,
+                          const glm::vec3 &lightDirection,
+                          const SceneLightData &light,
+                          const RayTraceScene &scene, Jitter &jitter,
+                          float rayTime) const;
 };

@@ -1,6 +1,6 @@
 #include "ini_utils.h"
 
-TextureFilterType IniUtils::textureFilterTypeFromString(const QString& str) {
+TextureFilterType IniUtils::textureFilterTypeFromString(const QString &str) {
     if (str == "nearest")
         return TextureFilterType::Nearest;
     else if (str == "bilinear")
@@ -11,13 +11,16 @@ TextureFilterType IniUtils::textureFilterTypeFromString(const QString& str) {
         return TextureFilterType::Nearest;
 }
 
-SuperSamplerPattern IniUtils::superSamplerPatternFromString(const QString& str) {
+SuperSamplerPattern
+IniUtils::superSamplerPatternFromString(const QString &str) {
     if (str == "grid")
         return SuperSamplerPattern::Grid;
     else if (str == "stratified")
         return SuperSamplerPattern::Stratified;
     else if (str == "random")
         return SuperSamplerPattern::Random;
+    else if (str == "halton")
+        return SuperSamplerPattern::Halton;
     else
         throw std::runtime_error("Invalid supersampler pattern string.");
 }
