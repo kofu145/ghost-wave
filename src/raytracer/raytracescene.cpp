@@ -48,10 +48,7 @@ SceneObject makeSceneObject(const RenderShapeData &shape) {
 
     object.worldToObject = glm::inverse(shape.ctm);
     object.normalToworld = glm::transpose(glm::mat3(object.worldToObject));
-    // temporary hardcoded value for testing - hyun
-    if (shape.primitive.type == PrimitiveType::PRIMITIVE_SPHERE) {
-        object.motionDelta = glm::vec3(1.0f, 0.0f, 0.0f);
-    }
+    object.motionDelta = shape.primitive.motionDelta;
     return object;
 }
 

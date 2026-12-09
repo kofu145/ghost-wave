@@ -5,17 +5,20 @@
 
 #include <cassert>
 #include <cstring>
-#include <iostream>
 #include <filesystem>
+#include <iostream>
 
 #include <QFile>
 #include <QJsonArray>
 
-#define ERROR_AT(e) "error at line " << e.lineNumber() << " col " << e.columnNumber() << ": "
-#define PARSE_ERROR(e) std::cout << ERROR_AT(e) << "could not parse <" << e.tagName().toStdString() \
-                                 << ">" << std::endl
-#define UNSUPPORTED_ELEMENT(e) std::cout << ERROR_AT(e) << "unsupported element <" \
-                                         << e.tagName().toStdString() << ">" << std::endl;
+#define ERROR_AT(e)                                                            \
+    "error at line " << e.lineNumber() << " col " << e.columnNumber() << ": "
+#define PARSE_ERROR(e)                                                         \
+    std::cout << ERROR_AT(e) << "could not parse <"                            \
+              << e.tagName().toStdString() << ">" << std::endl
+#define UNSUPPORTED_ELEMENT(e)                                                 \
+    std::cout << ERROR_AT(e) << "unsupported element <"                        \
+              << e.tagName().toStdString() << ">" << std::endl;
 
 // Students, please ignore this file.
 ScenefileReader::ScenefileReader(const std::string &name) {
@@ -35,12 +38,10 @@ ScenefileReader::ScenefileReader(const std::string &name) {
 ScenefileReader::~ScenefileReader() {
     // Delete all Scene Nodes
     for (unsigned int node = 0; node < m_nodes.size(); node++) {
-        for (size_t i = 0; i < (m_nodes[node])->transformations.size(); i++)
-        {
+        for (size_t i = 0; i < (m_nodes[node])->transformations.size(); i++) {
             delete (m_nodes[node])->transformations[i];
         }
-        for (size_t i = 0; i < (m_nodes[node])->primitives.size(); i++)
-        {
+        for (size_t i = 0; i < (m_nodes[node])->primitives.size(); i++) {
             delete (m_nodes[node])->primitives[i];
         }
         (m_nodes[node])->transformations.clear();
@@ -53,17 +54,11 @@ ScenefileReader::~ScenefileReader() {
     m_templates.clear();
 }
 
-SceneGlobalData ScenefileReader::getGlobalData() const {
-    return m_globalData;
-}
+SceneGlobalData ScenefileReader::getGlobalData() const { return m_globalData; }
 
-SceneCameraData ScenefileReader::getCameraData() const {
-    return m_cameraData;
-}
+SceneCameraData ScenefileReader::getCameraData() const { return m_cameraData; }
 
-SceneNode *ScenefileReader::getRootNode() const {
-    return m_root;
-}
+SceneNode *ScenefileReader::getRootNode() const { return m_root; }
 
 // This is where it all goes down...
 bool ScenefileReader::readJSON() {
@@ -95,11 +90,13 @@ bool ScenefileReader::readJSON() {
     QJsonObject scenefile = doc.object();
 
     if (!scenefile.contains("globalData")) {
-        std::cout << "missing required field \"globalData\" on root object" << std::endl;
+        std::cout << "missing required field \"globalData\" on root object"
+                  << std::endl;
         return false;
     }
     if (!scenefile.contains("cameraData")) {
-        std::cout << "missing required field \"cameraData\" on root object" << std::endl;
+        std::cout << "missing required field \"cameraData\" on root object"
+                  << std::endl;
         return false;
     }
 
@@ -109,7 +106,8 @@ bool ScenefileReader::readJSON() {
     QStringList allFields = requiredFields + optionalFields;
     for (auto &field : scenefile.keys()) {
         if (!allFields.contains(field)) {
-            std::cout << "unknown field \"" << field.toStdString() << "\" on root object" << std::endl;
+            std::cout << "unknown field \"" << field.toStdString()
+                      << "\" on root object" << std::endl;
             return false;
         }
     }
@@ -148,18 +146,21 @@ bool ScenefileReader::readJSON() {
  * Parse a globalData field and fill in m_globalData.
  */
 bool ScenefileReader::parseGlobalData(const QJsonObject &globalData) {
-    QStringList requiredFields = {"ambientCoeff", "diffuseCoeff", "specularCoeff"};
+    QStringList requiredFields = {"ambientCoeff", "diffuseCoeff",
+                                  "specularCoeff"};
     QStringList optionalFields = {"transparentCoeff"};
     QStringList allFields = requiredFields + optionalFields;
     for (auto field : globalData.keys()) {
         if (!allFields.contains(field)) {
-            std::cout << "unknown field \"" << field.toStdString() << "\" on globalData object" << std::endl;
+            std::cout << "unknown field \"" << field.toStdString()
+                      << "\" on globalData object" << std::endl;
             return false;
         }
     }
     for (auto field : requiredFields) {
         if (!globalData.contains(field)) {
-            std::cout << "missing required field \"" << field.toStdString() << "\" on globalData object" << std::endl;
+            std::cout << "missing required field \"" << field.toStdString()
+                      << "\" on globalData object" << std::endl;
             return false;
         }
     }
@@ -167,31 +168,32 @@ bool ScenefileReader::parseGlobalData(const QJsonObject &globalData) {
     // Parse the global data
     if (globalData["ambientCoeff"].isDouble()) {
         m_globalData.ka = globalData["ambientCoeff"].toDouble();
-    }
-    else {
-        std::cout << "globalData ambientCoeff must be a floating-point value" << std::endl;
+    } else {
+        std::cout << "globalData ambientCoeff must be a floating-point value"
+                  << std::endl;
         return false;
     }
     if (globalData["diffuseCoeff"].isDouble()) {
         m_globalData.kd = globalData["diffuseCoeff"].toDouble();
-    }
-    else {
-        std::cout << "globalData diffuseCoeff must be a floating-point value" << std::endl;
+    } else {
+        std::cout << "globalData diffuseCoeff must be a floating-point value"
+                  << std::endl;
         return false;
     }
     if (globalData["specularCoeff"].isDouble()) {
         m_globalData.ks = globalData["specularCoeff"].toDouble();
-    }
-    else {
-        std::cout << "globalData specularCoeff must be a floating-point value" << std::endl;
+    } else {
+        std::cout << "globalData specularCoeff must be a floating-point value"
+                  << std::endl;
         return false;
     }
     if (globalData.contains("transparentCoeff")) {
         if (globalData["transparentCoeff"].isDouble()) {
             m_globalData.kt = globalData["transparentCoeff"].toDouble();
-        }
-        else {
-            std::cout << "globalData transparentCoeff must be a floating-point value" << std::endl;
+        } else {
+            std::cout
+                << "globalData transparentCoeff must be a floating-point value"
+                << std::endl;
             return false;
         }
     }
@@ -202,20 +204,24 @@ bool ScenefileReader::parseGlobalData(const QJsonObject &globalData) {
 /**
  * Parse a Light and add a new CS123SceneLightData to m_lights.
  */
-bool ScenefileReader::parseLightData(const QJsonObject &lightData, SceneNode *node) {
+bool ScenefileReader::parseLightData(const QJsonObject &lightData,
+                                     SceneNode *node) {
     QStringList requiredFields = {"type", "color"};
-    QStringList optionalFields = {"name", "attenuationCoeff", "direction", "penumbra", "angle",
-                                  "uvec", "vvec", "usteps", "vsteps", "jitter"};
+    QStringList optionalFields = {
+        "name", "attenuationCoeff", "direction", "penumbra", "angle", "uvec",
+        "vvec", "usteps",           "vsteps",    "jitter"};
     QStringList allFields = requiredFields + optionalFields;
     for (auto &field : lightData.keys()) {
         if (!allFields.contains(field)) {
-            std::cout << "unknown field \"" << field.toStdString() << "\" on light object" << std::endl;
+            std::cout << "unknown field \"" << field.toStdString()
+                      << "\" on light object" << std::endl;
             return false;
         }
     }
     for (auto &field : requiredFields) {
         if (!lightData.contains(field)) {
-            std::cout << "missing required field \"" << field.toStdString() << "\" on light object" << std::endl;
+            std::cout << "missing required field \"" << field.toStdString()
+                      << "\" on light object" << std::endl;
             return false;
         }
     }
@@ -238,8 +244,10 @@ bool ScenefileReader::parseLightData(const QJsonObject &lightData, SceneNode *no
         std::cout << "light color must be of size 3" << std::endl;
         return false;
     }
-    if (!colorArray[0].isDouble() || !colorArray[1].isDouble() || !colorArray[2].isDouble()) {
-        std::cout << "light color must contain floating-point values" << std::endl;
+    if (!colorArray[0].isDouble() || !colorArray[1].isDouble() ||
+        !colorArray[2].isDouble()) {
+        std::cout << "light color must contain floating-point values"
+                  << std::endl;
         return false;
     }
     light->color.r = colorArray[0].toDouble();
@@ -259,56 +267,69 @@ bool ScenefileReader::parseLightData(const QJsonObject &lightData, SceneNode *no
 
         // parse direction
         if (!lightData.contains("direction")) {
-            std::cout << "directional light must contain field \"direction\"" << std::endl;
+            std::cout << "directional light must contain field \"direction\""
+                      << std::endl;
             return false;
         }
         if (!lightData["direction"].isArray()) {
-            std::cout << "directional light direction must be of type array" << std::endl;
+            std::cout << "directional light direction must be of type array"
+                      << std::endl;
             return false;
         }
         QJsonArray directionArray = lightData["direction"].toArray();
         if (directionArray.size() != 3) {
-            std::cout << "directional light direction must be of size 3" << std::endl;
+            std::cout << "directional light direction must be of size 3"
+                      << std::endl;
             return false;
         }
-        if (!directionArray[0].isDouble() || !directionArray[1].isDouble() || !directionArray[2].isDouble()) {
-            std::cout << "directional light direction must contain floating-point values" << std::endl;
+        if (!directionArray[0].isDouble() || !directionArray[1].isDouble() ||
+            !directionArray[2].isDouble()) {
+            std::cout << "directional light direction must contain "
+                         "floating-point values"
+                      << std::endl;
             return false;
         }
         light->dir.x = directionArray[0].toDouble();
         light->dir.y = directionArray[1].toDouble();
         light->dir.z = directionArray[2].toDouble();
-    }
-    else if (lightType == "point") {
+    } else if (lightType == "point") {
         light->type = LightType::LIGHT_POINT;
 
         // parse the attenuation coefficient
         if (!lightData.contains("attenuationCoeff")) {
-            std::cout << "point light must contain field \"attenuationCoeff\"" << std::endl;
+            std::cout << "point light must contain field \"attenuationCoeff\""
+                      << std::endl;
             return false;
         }
         if (!lightData["attenuationCoeff"].isArray()) {
-            std::cout << "point light attenuationCoeff must be of type array" << std::endl;
+            std::cout << "point light attenuationCoeff must be of type array"
+                      << std::endl;
             return false;
         }
         QJsonArray attenuationArray = lightData["attenuationCoeff"].toArray();
         if (attenuationArray.size() != 3) {
-            std::cout << "point light attenuationCoeff must be of size 3" << std::endl;
+            std::cout << "point light attenuationCoeff must be of size 3"
+                      << std::endl;
             return false;
         }
-        if (!attenuationArray[0].isDouble() || !attenuationArray[1].isDouble() || !attenuationArray[2].isDouble()) {
-            std::cout << "ppoint light attenuationCoeff must contain floating-point values" << std::endl;
+        if (!attenuationArray[0].isDouble() ||
+            !attenuationArray[1].isDouble() ||
+            !attenuationArray[2].isDouble()) {
+            std::cout << "ppoint light attenuationCoeff must contain "
+                         "floating-point values"
+                      << std::endl;
             return false;
         }
         light->function.x = attenuationArray[0].toDouble();
         light->function.y = attenuationArray[1].toDouble();
         light->function.z = attenuationArray[2].toDouble();
-    }
-    else if (lightType == "spot") {
-        QStringList pointRequiredFields = {"direction", "penumbra", "angle", "attenuationCoeff"};
+    } else if (lightType == "spot") {
+        QStringList pointRequiredFields = {"direction", "penumbra", "angle",
+                                           "attenuationCoeff"};
         for (auto &field : pointRequiredFields) {
             if (!lightData.contains(field)) {
-                std::cout << "missing required field \"" << field.toStdString() << "\" on spotlight object" << std::endl;
+                std::cout << "missing required field \"" << field.toStdString()
+                          << "\" on spotlight object" << std::endl;
                 return false;
             }
         }
@@ -316,7 +337,8 @@ bool ScenefileReader::parseLightData(const QJsonObject &lightData, SceneNode *no
 
         // parse direction
         if (!lightData["direction"].isArray()) {
-            std::cout << "spotlight direction must be of type array" << std::endl;
+            std::cout << "spotlight direction must be of type array"
+                      << std::endl;
             return false;
         }
         QJsonArray directionArray = lightData["direction"].toArray();
@@ -324,8 +346,11 @@ bool ScenefileReader::parseLightData(const QJsonObject &lightData, SceneNode *no
             std::cout << "spotlight direction must be of size 3" << std::endl;
             return false;
         }
-        if (!directionArray[0].isDouble() || !directionArray[1].isDouble() || !directionArray[2].isDouble()) {
-            std::cout << "spotlight direction must contain floating-point values" << std::endl;
+        if (!directionArray[0].isDouble() || !directionArray[1].isDouble() ||
+            !directionArray[2].isDouble()) {
+            std::cout
+                << "spotlight direction must contain floating-point values"
+                << std::endl;
             return false;
         }
         light->dir.x = directionArray[0].toDouble();
@@ -334,16 +359,22 @@ bool ScenefileReader::parseLightData(const QJsonObject &lightData, SceneNode *no
 
         // parse attenuation coefficient
         if (!lightData["attenuationCoeff"].isArray()) {
-            std::cout << "spotlight attenuationCoeff must be of type array" << std::endl;
+            std::cout << "spotlight attenuationCoeff must be of type array"
+                      << std::endl;
             return false;
         }
         QJsonArray attenuationArray = lightData["attenuationCoeff"].toArray();
         if (attenuationArray.size() != 3) {
-            std::cout << "spotlight attenuationCoeff must be of size 3" << std::endl;
+            std::cout << "spotlight attenuationCoeff must be of size 3"
+                      << std::endl;
             return false;
         }
-        if (!attenuationArray[0].isDouble() || !attenuationArray[1].isDouble() || !attenuationArray[2].isDouble()) {
-            std::cout << "spotlight direction must contain floating-point values" << std::endl;
+        if (!attenuationArray[0].isDouble() ||
+            !attenuationArray[1].isDouble() ||
+            !attenuationArray[2].isDouble()) {
+            std::cout
+                << "spotlight direction must contain floating-point values"
+                << std::endl;
             return false;
         }
         light->function.x = attenuationArray[0].toDouble();
@@ -352,7 +383,8 @@ bool ScenefileReader::parseLightData(const QJsonObject &lightData, SceneNode *no
 
         // parse penumbra
         if (!lightData["penumbra"].isDouble()) {
-            std::cout << "spotlight penumbra must be of type float" << std::endl;
+            std::cout << "spotlight penumbra must be of type float"
+                      << std::endl;
             return false;
         }
         light->penumbra = lightData["penumbra"].toDouble() * M_PI / 180.f;
@@ -363,61 +395,74 @@ bool ScenefileReader::parseLightData(const QJsonObject &lightData, SceneNode *no
             return false;
         }
         light->angle = lightData["angle"].toDouble() * M_PI / 180.f;
-    }
-    else if (lightType == "area") {
+    } else if (lightType == "area") {
         // Rectangular area light: the group transform places the corner,
-        // "uvec"/"vvec" are the full edge vectors, split into usteps x vsteps cells.
+        // "uvec"/"vvec" are the full edge vectors, split into usteps x vsteps
+        // cells.
         light->type = LightType::LIGHT_AREA;
 
         auto readVec3 = [&](const char *field, glm::vec4 &out) -> bool {
             if (!lightData.contains(field)) {
-                std::cout << "area light must contain field \"" << field << "\"" << std::endl;
+                std::cout << "area light must contain field \"" << field << "\""
+                          << std::endl;
                 return false;
             }
             QJsonArray a = lightData[field].toArray();
             if (!lightData[field].isArray() || a.size() != 3 ||
                 !a[0].isDouble() || !a[1].isDouble() || !a[2].isDouble()) {
-                std::cout << "area light " << field << " must be an array of 3 floats" << std::endl;
+                std::cout << "area light " << field
+                          << " must be an array of 3 floats" << std::endl;
                 return false;
             }
-            out = glm::vec4(a[0].toDouble(), a[1].toDouble(), a[2].toDouble(), 0.f);
+            out = glm::vec4(a[0].toDouble(), a[1].toDouble(), a[2].toDouble(),
+                            0.f);
             return true;
         };
         auto readSteps = [&](const char *field, int &out) -> bool {
             out = 1;
-            if (!lightData.contains(field)) return true;          // optional, defaults to 1
+            if (!lightData.contains(field))
+                return true; // optional, defaults to 1
             if (!lightData[field].isDouble() || lightData[field].toInt() < 1) {
-                std::cout << "area light " << field << " must be an integer >= 1" << std::endl;
+                std::cout << "area light " << field
+                          << " must be an integer >= 1" << std::endl;
                 return false;
             }
             out = lightData[field].toInt();
             return true;
         };
 
-        if (!readVec3("uvec", light->uvec) || !readVec3("vvec", light->vvec)) return false;
-        if (!readSteps("usteps", light->usteps) || !readSteps("vsteps", light->vsteps)) return false;
+        if (!readVec3("uvec", light->uvec) || !readVec3("vvec", light->vvec))
+            return false;
+        if (!readSteps("usteps", light->usteps) ||
+            !readSteps("vsteps", light->vsteps))
+            return false;
 
         light->jitter = false;
         if (lightData.contains("jitter")) {
             if (!lightData["jitter"].isBool()) {
-                std::cout << "area light jitter must be true or false" << std::endl;
+                std::cout << "area light jitter must be true or false"
+                          << std::endl;
                 return false;
             }
             light->jitter = lightData["jitter"].toBool();
         }
 
-        // attenuation, same format as point lights (optional here, defaults to none)
+        // attenuation, same format as point lights (optional here, defaults to
+        // none)
         if (lightData.contains("attenuationCoeff")) {
             QJsonArray att = lightData["attenuationCoeff"].toArray();
             if (!lightData["attenuationCoeff"].isArray() || att.size() != 3 ||
-                !att[0].isDouble() || !att[1].isDouble() || !att[2].isDouble()) {
-                std::cout << "area light attenuationCoeff must be an array of 3 floats" << std::endl;
+                !att[0].isDouble() || !att[1].isDouble() ||
+                !att[2].isDouble()) {
+                std::cout << "area light attenuationCoeff must be an array of "
+                             "3 floats"
+                          << std::endl;
                 return false;
             }
-            light->function = glm::vec3(att[0].toDouble(), att[1].toDouble(), att[2].toDouble());
+            light->function = glm::vec3(att[0].toDouble(), att[1].toDouble(),
+                                        att[2].toDouble());
         }
-    }
-    else {
+    } else {
         std::cout << "unknown light type \"" << lightType << "\"" << std::endl;
         return false;
     }
@@ -433,20 +478,23 @@ bool ScenefileReader::parseCameraData(const QJsonObject &cameradata) {
     QStringList allFields = requiredFields + optionalFields;
     for (auto &field : cameradata.keys()) {
         if (!allFields.contains(field)) {
-            std::cout << "unknown field \"" << field.toStdString() << "\" on cameraData object" << std::endl;
+            std::cout << "unknown field \"" << field.toStdString()
+                      << "\" on cameraData object" << std::endl;
             return false;
         }
     }
     for (auto &field : requiredFields) {
         if (!cameradata.contains(field)) {
-            std::cout << "missing required field \"" << field.toStdString() << "\" on cameraData object" << std::endl;
+            std::cout << "missing required field \"" << field.toStdString()
+                      << "\" on cameraData object" << std::endl;
             return false;
         }
     }
 
     // Must have either look or focus, but not both
     if (cameradata.contains("look") && cameradata.contains("focus")) {
-        std::cout << "cameraData cannot contain both \"look\" and \"focus\"" << std::endl;
+        std::cout << "cameraData cannot contain both \"look\" and \"focus\""
+                  << std::endl;
         return false;
     }
 
@@ -454,18 +502,20 @@ bool ScenefileReader::parseCameraData(const QJsonObject &cameradata) {
     if (cameradata["position"].isArray()) {
         QJsonArray position = cameradata["position"].toArray();
         if (position.size() != 3) {
-            std::cout << "cameraData position must have 3 elements" << std::endl;
+            std::cout << "cameraData position must have 3 elements"
+                      << std::endl;
             return false;
         }
-        if (!position[0].isDouble() || !position[1].isDouble() || !position[2].isDouble()) {
-            std::cout << "cameraData position must be a floating-point value" << std::endl;
+        if (!position[0].isDouble() || !position[1].isDouble() ||
+            !position[2].isDouble()) {
+            std::cout << "cameraData position must be a floating-point value"
+                      << std::endl;
             return false;
         }
         m_cameraData.pos.x = position[0].toDouble();
         m_cameraData.pos.y = position[1].toDouble();
         m_cameraData.pos.z = position[2].toDouble();
-    }
-    else {
+    } else {
         std::cout << "cameraData position must be an array" << std::endl;
         return false;
     }
@@ -477,32 +527,33 @@ bool ScenefileReader::parseCameraData(const QJsonObject &cameradata) {
             return false;
         }
         if (!up[0].isDouble() || !up[1].isDouble() || !up[2].isDouble()) {
-            std::cout << "cameraData up must be a floating-point value" << std::endl;
+            std::cout << "cameraData up must be a floating-point value"
+                      << std::endl;
             return false;
         }
         m_cameraData.up.x = up[0].toDouble();
         m_cameraData.up.y = up[1].toDouble();
         m_cameraData.up.z = up[2].toDouble();
-    }
-    else {
+    } else {
         std::cout << "cameraData up must be an array" << std::endl;
         return false;
     }
 
     if (cameradata["heightAngle"].isDouble()) {
-        m_cameraData.heightAngle = cameradata["heightAngle"].toDouble() * M_PI / 180.f;
-    }
-    else {
-        std::cout << "cameraData heightAngle must be a floating-point value" << std::endl;
+        m_cameraData.heightAngle =
+            cameradata["heightAngle"].toDouble() * M_PI / 180.f;
+    } else {
+        std::cout << "cameraData heightAngle must be a floating-point value"
+                  << std::endl;
         return false;
     }
 
     if (cameradata.contains("aperture")) {
         if (cameradata["aperture"].isDouble()) {
             m_cameraData.aperture = cameradata["aperture"].toDouble();
-        }
-        else {
-            std::cout << "cameraData aperture must be a floating-point value" << std::endl;
+        } else {
+            std::cout << "cameraData aperture must be a floating-point value"
+                      << std::endl;
             return false;
         }
     }
@@ -510,9 +561,9 @@ bool ScenefileReader::parseCameraData(const QJsonObject &cameradata) {
     if (cameradata.contains("focalLength")) {
         if (cameradata["focalLength"].isDouble()) {
             m_cameraData.focalLength = cameradata["focalLength"].toDouble();
-        }
-        else {
-            std::cout << "cameraData focalLength must be a floating-point value" << std::endl;
+        } else {
+            std::cout << "cameraData focalLength must be a floating-point value"
+                      << std::endl;
             return false;
         }
     }
@@ -523,38 +574,41 @@ bool ScenefileReader::parseCameraData(const QJsonObject &cameradata) {
         if (cameradata["look"].isArray()) {
             QJsonArray look = cameradata["look"].toArray();
             if (look.size() != 3) {
-                std::cout << "cameraData look must have 3 elements" << std::endl;
+                std::cout << "cameraData look must have 3 elements"
+                          << std::endl;
                 return false;
             }
-            if (!look[0].isDouble() || !look[1].isDouble() || !look[2].isDouble()) {
-                std::cout << "cameraData look must be a floating-point value" << std::endl;
+            if (!look[0].isDouble() || !look[1].isDouble() ||
+                !look[2].isDouble()) {
+                std::cout << "cameraData look must be a floating-point value"
+                          << std::endl;
                 return false;
             }
             m_cameraData.look.x = look[0].toDouble();
             m_cameraData.look.y = look[1].toDouble();
             m_cameraData.look.z = look[2].toDouble();
-        }
-        else {
+        } else {
             std::cout << "cameraData look must be an array" << std::endl;
             return false;
         }
-    }
-    else if (cameradata.contains("focus")) {
+    } else if (cameradata.contains("focus")) {
         if (cameradata["focus"].isArray()) {
             QJsonArray focus = cameradata["focus"].toArray();
             if (focus.size() != 3) {
-                std::cout << "cameraData focus must have 3 elements" << std::endl;
+                std::cout << "cameraData focus must have 3 elements"
+                          << std::endl;
                 return false;
             }
-            if (!focus[0].isDouble() || !focus[1].isDouble() || !focus[2].isDouble()) {
-                std::cout << "cameraData focus must be a floating-point value" << std::endl;
+            if (!focus[0].isDouble() || !focus[1].isDouble() ||
+                !focus[2].isDouble()) {
+                std::cout << "cameraData focus must be a floating-point value"
+                          << std::endl;
                 return false;
             }
             m_cameraData.look.x = focus[0].toDouble();
             m_cameraData.look.y = focus[1].toDouble();
             m_cameraData.look.z = focus[2].toDouble();
-        }
-        else {
+        } else {
             std::cout << "cameraData focus must be an array" << std::endl;
             return false;
         }
@@ -578,7 +632,8 @@ bool ScenefileReader::parseTemplateGroups(const QJsonValue &templateGroups) {
     QJsonArray templateGroupsArray = templateGroups.toArray();
     for (auto templateGroup : templateGroupsArray) {
         if (!templateGroup.isObject()) {
-            std::cout << "templateGroup items must be of type object" << std::endl;
+            std::cout << "templateGroup items must be of type object"
+                      << std::endl;
             return false;
         }
 
@@ -592,18 +647,21 @@ bool ScenefileReader::parseTemplateGroups(const QJsonValue &templateGroups) {
 
 bool ScenefileReader::parseTemplateGroupData(const QJsonObject &templateGroup) {
     QStringList requiredFields = {"name"};
-    QStringList optionalFields = {"translate", "rotate", "scale", "matrix", "lights", "primitives", "groups"};
+    QStringList optionalFields = {"translate", "rotate",     "scale", "matrix",
+                                  "lights",    "primitives", "groups"};
     QStringList allFields = requiredFields + optionalFields;
     for (auto &field : templateGroup.keys()) {
         if (!allFields.contains(field)) {
-            std::cout << "unknown field \"" << field.toStdString() << "\" on templateGroup object" << std::endl;
+            std::cout << "unknown field \"" << field.toStdString()
+                      << "\" on templateGroup object" << std::endl;
             return false;
         }
     }
 
     for (auto &field : requiredFields) {
         if (!templateGroup.contains(field)) {
-            std::cout << "missing required field \"" << field.toStdString() << "\" on templateGroup object" << std::endl;
+            std::cout << "missing required field \"" << field.toStdString()
+                      << "\" on templateGroup object" << std::endl;
             return false;
         }
     }
@@ -626,12 +684,16 @@ bool ScenefileReader::parseTemplateGroupData(const QJsonObject &templateGroup) {
  * Parse a group object and create a new CS123SceneNode in m_nodes.
  * NAME OF NODE CANNOT REFERENCE TEMPLATE NODE
  */
-bool ScenefileReader::parseGroupData(const QJsonObject &object, SceneNode *node) {
-    QStringList optionalFields = {"name", "translate", "rotate", "scale", "matrix", "lights", "primitives", "groups"};
+bool ScenefileReader::parseGroupData(const QJsonObject &object,
+                                     SceneNode *node) {
+    QStringList optionalFields = {"name",       "translate", "rotate",
+                                  "scale",      "matrix",    "lights",
+                                  "primitives", "groups"};
     QStringList allFields = optionalFields;
     for (auto &field : object.keys()) {
         if (!allFields.contains(field)) {
-            std::cout << "unknown field \"" << field.toStdString() << "\" on group object" << std::endl;
+            std::cout << "unknown field \"" << field.toStdString()
+                      << "\" on group object" << std::endl;
             return false;
         }
     }
@@ -648,8 +710,10 @@ bool ScenefileReader::parseGroupData(const QJsonObject &object, SceneNode *node)
             std::cout << "group translate must have 3 elements" << std::endl;
             return false;
         }
-        if (!translateArray[0].isDouble() || !translateArray[1].isDouble() || !translateArray[2].isDouble()) {
-            std::cout << "group translate must contain floating-point values" << std::endl;
+        if (!translateArray[0].isDouble() || !translateArray[1].isDouble() ||
+            !translateArray[2].isDouble()) {
+            std::cout << "group translate must contain floating-point values"
+                      << std::endl;
             return false;
         }
 
@@ -674,8 +738,10 @@ bool ScenefileReader::parseGroupData(const QJsonObject &object, SceneNode *node)
             std::cout << "group rotate must have 4 elements" << std::endl;
             return false;
         }
-        if (!rotateArray[0].isDouble() || !rotateArray[1].isDouble() || !rotateArray[2].isDouble() || !rotateArray[3].isDouble()) {
-            std::cout << "group rotate must contain floating-point values" << std::endl;
+        if (!rotateArray[0].isDouble() || !rotateArray[1].isDouble() ||
+            !rotateArray[2].isDouble() || !rotateArray[3].isDouble()) {
+            std::cout << "group rotate must contain floating-point values"
+                      << std::endl;
             return false;
         }
 
@@ -701,8 +767,10 @@ bool ScenefileReader::parseGroupData(const QJsonObject &object, SceneNode *node)
             std::cout << "group scale must have 3 elements" << std::endl;
             return false;
         }
-        if (!scaleArray[0].isDouble() || !scaleArray[1].isDouble() || !scaleArray[2].isDouble()) {
-            std::cout << "group scale must contain floating-point values" << std::endl;
+        if (!scaleArray[0].isDouble() || !scaleArray[1].isDouble() ||
+            !scaleArray[2].isDouble()) {
+            std::cout << "group scale must contain floating-point values"
+                      << std::endl;
             return false;
         }
 
@@ -718,7 +786,8 @@ bool ScenefileReader::parseGroupData(const QJsonObject &object, SceneNode *node)
     // parse matrix if defined
     if (object.contains("matrix")) {
         if (!object["matrix"].isArray()) {
-            std::cout << "group matrix must be of type array of array" << std::endl;
+            std::cout << "group matrix must be of type array of array"
+                      << std::endl;
             return false;
         }
 
@@ -735,7 +804,8 @@ bool ScenefileReader::parseGroupData(const QJsonObject &object, SceneNode *node)
         int rowIndex = 0;
         for (auto row : matrixArray) {
             if (!row.isArray()) {
-                std::cout << "group matrix must be of type array of array" << std::endl;
+                std::cout << "group matrix must be of type array of array"
+                          << std::endl;
                 return false;
             }
 
@@ -748,7 +818,9 @@ bool ScenefileReader::parseGroupData(const QJsonObject &object, SceneNode *node)
             int colIndex = 0;
             for (auto val : rowArray) {
                 if (!val.isDouble()) {
-                    std::cout << "group matrix must contain all floating-point values" << std::endl;
+                    std::cout
+                        << "group matrix must contain all floating-point values"
+                        << std::endl;
                     return false;
                 }
 
@@ -856,19 +928,23 @@ bool ScenefileReader::parseGroups(const QJsonValue &groups, SceneNode *parent) {
 bool ScenefileReader::parsePrimitive(const QJsonObject &prim, SceneNode *node) {
     QStringList requiredFields = {"type"};
     QStringList optionalFields = {
-        "meshFile", "ambient", "diffuse", "specular", "reflective", "transparent", "shininess", "ior",
-        "blend", "textureFile", "textureU", "textureV", "bumpMapFile", "bumpMapU", "bumpMapV"};
+        "meshFile",    "ambient",    "diffuse",     "specular", "reflective",
+        "transparent", "shininess",  "ior",         "blend",    "textureFile",
+        "textureU",    "textureV",   "bumpMapFile", "bumpMapU", "bumpMapV",
+        "emissive",    "motionDelta"};
 
     QStringList allFields = requiredFields + optionalFields;
     for (auto field : prim.keys()) {
         if (!allFields.contains(field)) {
-            std::cout << "unknown field \"" << field.toStdString() << "\" on primitive object" << std::endl;
+            std::cout << "unknown field \"" << field.toStdString()
+                      << "\" on primitive object" << std::endl;
             return false;
         }
     }
     for (auto field : requiredFields) {
         if (!prim.contains(field)) {
-            std::cout << "missing required field \"" << field.toStdString() << "\" on primitive object" << std::endl;
+            std::cout << "missing required field \"" << field.toStdString()
+                      << "\" on primitive object" << std::endl;
             return false;
         }
     }
@@ -889,7 +965,8 @@ bool ScenefileReader::parsePrimitive(const QJsonObject &prim, SceneNode *node) {
     mat.cDiffuse.r = mat.cDiffuse.g = mat.cDiffuse.b = 1;
     node->primitives.push_back(primitive);
 
-    std::filesystem::path basepath = std::filesystem::path(file_name).parent_path().parent_path();
+    std::filesystem::path basepath =
+        std::filesystem::path(file_name).parent_path().parent_path();
     if (primType == "sphere")
         primitive->type = PrimitiveType::PRIMITIVE_SPHERE;
     else if (primType == "cube")
@@ -901,19 +978,22 @@ bool ScenefileReader::parsePrimitive(const QJsonObject &prim, SceneNode *node) {
     else if (primType == "mesh") {
         primitive->type = PrimitiveType::PRIMITIVE_MESH;
         if (!prim.contains("meshFile")) {
-            std::cout << "primitive type mesh must contain field meshFile" << std::endl;
+            std::cout << "primitive type mesh must contain field meshFile"
+                      << std::endl;
             return false;
         }
         if (!prim["meshFile"].isString()) {
-            std::cout << "primitive meshFile must be of type string" << std::endl;
+            std::cout << "primitive meshFile must be of type string"
+                      << std::endl;
             return false;
         }
 
-        std::filesystem::path relativePath(prim["meshFile"].toString().toStdString());
+        std::filesystem::path relativePath(
+            prim["meshFile"].toString().toStdString());
         primitive->meshfile = (basepath / relativePath).string();
-    }
-    else {
-        std::cout << "unknown primitive type \"" << primType << "\"" << std::endl;
+    } else {
+        std::cout << "unknown primitive type \"" << primType << "\""
+                  << std::endl;
         return false;
     }
 
@@ -924,13 +1004,16 @@ bool ScenefileReader::parsePrimitive(const QJsonObject &prim, SceneNode *node) {
         }
         QJsonArray ambientArray = prim["ambient"].toArray();
         if (ambientArray.size() != 3) {
-            std::cout << "primitive ambient array must be of size 3" << std::endl;
+            std::cout << "primitive ambient array must be of size 3"
+                      << std::endl;
             return false;
         }
 
         for (int i = 0; i < 3; i++) {
             if (!ambientArray[i].isDouble()) {
-                std::cout << "primitive ambient must contain floating-point values" << std::endl;
+                std::cout
+                    << "primitive ambient must contain floating-point values"
+                    << std::endl;
                 return false;
             }
 
@@ -945,13 +1028,16 @@ bool ScenefileReader::parsePrimitive(const QJsonObject &prim, SceneNode *node) {
         }
         QJsonArray diffuseArray = prim["diffuse"].toArray();
         if (diffuseArray.size() != 3) {
-            std::cout << "primitive diffuse array must be of size 3" << std::endl;
+            std::cout << "primitive diffuse array must be of size 3"
+                      << std::endl;
             return false;
         }
 
         for (int i = 0; i < 3; i++) {
             if (!diffuseArray[i].isDouble()) {
-                std::cout << "primitive diffuse must contain floating-point values" << std::endl;
+                std::cout
+                    << "primitive diffuse must contain floating-point values"
+                    << std::endl;
                 return false;
             }
 
@@ -961,18 +1047,22 @@ bool ScenefileReader::parsePrimitive(const QJsonObject &prim, SceneNode *node) {
 
     if (prim.contains("specular")) {
         if (!prim["specular"].isArray()) {
-            std::cout << "primitive specular must be of type array" << std::endl;
+            std::cout << "primitive specular must be of type array"
+                      << std::endl;
             return false;
         }
         QJsonArray specularArray = prim["specular"].toArray();
         if (specularArray.size() != 3) {
-            std::cout << "primitive specular array must be of size 3" << std::endl;
+            std::cout << "primitive specular array must be of size 3"
+                      << std::endl;
             return false;
         }
 
         for (int i = 0; i < 3; i++) {
             if (!specularArray[i].isDouble()) {
-                std::cout << "primitive specular must contain floating-point values" << std::endl;
+                std::cout
+                    << "primitive specular must contain floating-point values"
+                    << std::endl;
                 return false;
             }
 
@@ -982,18 +1072,22 @@ bool ScenefileReader::parsePrimitive(const QJsonObject &prim, SceneNode *node) {
 
     if (prim.contains("reflective")) {
         if (!prim["reflective"].isArray()) {
-            std::cout << "primitive reflective must be of type array" << std::endl;
+            std::cout << "primitive reflective must be of type array"
+                      << std::endl;
             return false;
         }
         QJsonArray reflectiveArray = prim["reflective"].toArray();
         if (reflectiveArray.size() != 3) {
-            std::cout << "primitive reflective array must be of size 3" << std::endl;
+            std::cout << "primitive reflective array must be of size 3"
+                      << std::endl;
             return false;
         }
 
         for (int i = 0; i < 3; i++) {
             if (!reflectiveArray[i].isDouble()) {
-                std::cout << "primitive reflective must contain floating-point values" << std::endl;
+                std::cout
+                    << "primitive reflective must contain floating-point values"
+                    << std::endl;
                 return false;
             }
 
@@ -1003,18 +1097,22 @@ bool ScenefileReader::parsePrimitive(const QJsonObject &prim, SceneNode *node) {
 
     if (prim.contains("transparent")) {
         if (!prim["transparent"].isArray()) {
-            std::cout << "primitive transparent must be of type array" << std::endl;
+            std::cout << "primitive transparent must be of type array"
+                      << std::endl;
             return false;
         }
         QJsonArray transparentArray = prim["transparent"].toArray();
         if (transparentArray.size() != 3) {
-            std::cout << "primitive transparent array must be of size 3" << std::endl;
+            std::cout << "primitive transparent array must be of size 3"
+                      << std::endl;
             return false;
         }
 
         for (int i = 0; i < 3; i++) {
             if (!transparentArray[i].isDouble()) {
-                std::cout << "primitive transparent must contain floating-point values" << std::endl;
+                std::cout << "primitive transparent must contain "
+                             "floating-point values"
+                          << std::endl;
                 return false;
             }
 
@@ -1024,11 +1122,12 @@ bool ScenefileReader::parsePrimitive(const QJsonObject &prim, SceneNode *node) {
 
     if (prim.contains("shininess")) {
         if (!prim["shininess"].isDouble()) {
-            std::cout << "primitive shininess must be of type float" << std::endl;
+            std::cout << "primitive shininess must be of type float"
+                      << std::endl;
             return false;
         }
 
-        mat.shininess = (float) prim["shininess"].toDouble();
+        mat.shininess = (float)prim["shininess"].toDouble();
     }
 
     if (prim.contains("ior")) {
@@ -1037,7 +1136,7 @@ bool ScenefileReader::parsePrimitive(const QJsonObject &prim, SceneNode *node) {
             return false;
         }
 
-        mat.ior = (float) prim["ior"].toDouble();
+        mat.ior = (float)prim["ior"].toDouble();
     }
 
     if (prim.contains("blend")) {
@@ -1051,28 +1150,98 @@ bool ScenefileReader::parsePrimitive(const QJsonObject &prim, SceneNode *node) {
 
     if (prim.contains("textureFile")) {
         if (!prim["textureFile"].isString()) {
-            std::cout << "primitive textureFile must be of type string" << std::endl;
+            std::cout << "primitive textureFile must be of type string"
+                      << std::endl;
             return false;
         }
-        std::filesystem::path fileRelativePath(prim["textureFile"].toString().toStdString());
+        std::filesystem::path fileRelativePath(
+            prim["textureFile"].toString().toStdString());
 
         mat.textureMap.filename = (basepath / fileRelativePath).string();
-        mat.textureMap.repeatU = prim.contains("textureU") && prim["textureU"].isDouble() ? prim["textureU"].toDouble() : 1;
-        mat.textureMap.repeatV = prim.contains("textureV") && prim["textureV"].isDouble() ? prim["textureV"].toDouble() : 1;
+        mat.textureMap.repeatU =
+            prim.contains("textureU") && prim["textureU"].isDouble()
+                ? prim["textureU"].toDouble()
+                : 1;
+        mat.textureMap.repeatV =
+            prim.contains("textureV") && prim["textureV"].isDouble()
+                ? prim["textureV"].toDouble()
+                : 1;
         mat.textureMap.isUsed = true;
     }
 
     if (prim.contains("bumpMapFile")) {
         if (!prim["bumpMapFile"].isString()) {
-            std::cout << "primitive bumpMapFile must be of type string" << std::endl;
+            std::cout << "primitive bumpMapFile must be of type string"
+                      << std::endl;
             return false;
         }
-        std::filesystem::path fileRelativePath(prim["bumpMapFile"].toString().toStdString());
+        std::filesystem::path fileRelativePath(
+            prim["bumpMapFile"].toString().toStdString());
 
         mat.bumpMap.filename = (basepath / fileRelativePath).string();
-        mat.bumpMap.repeatU = prim.contains("bumpMapU") && prim["bumpMapU"].isDouble() ? prim["bumpMapU"].toDouble() : 1;
-        mat.bumpMap.repeatV = prim.contains("bumpMapV") && prim["bumpMapV"].isDouble() ? prim["bumpMapV"].toDouble() : 1;
+        mat.bumpMap.repeatU =
+            prim.contains("bumpMapU") && prim["bumpMapU"].isDouble()
+                ? prim["bumpMapU"].toDouble()
+                : 1;
+        mat.bumpMap.repeatV =
+            prim.contains("bumpMapV") && prim["bumpMapV"].isDouble()
+                ? prim["bumpMapV"].toDouble()
+                : 1;
         mat.bumpMap.isUsed = true;
+    }
+
+    if (prim.contains("emissive")) {
+        if (!prim["emissive"].isArray()) {
+            std::cout << "primitive emissive must be of type array"
+                      << std::endl;
+            return false;
+        }
+
+        QJsonArray emissiveArray = prim["emissive"].toArray();
+
+        if (emissiveArray.size() != 3) {
+            std::cout << "primitive emissive array must be of size 3"
+                      << std::endl;
+            return false;
+        }
+
+        for (int i = 0; i < 3; i++) {
+            if (!emissiveArray[i].isDouble()) {
+                std::cout
+                    << "primitive emissive must contain floating-point values"
+                    << std::endl;
+                return false;
+            }
+
+            mat.cEmissive[i] = emissiveArray[i].toDouble();
+        }
+    }
+
+    if (prim.contains("motionDelta")) {
+        if (!prim["motionDelta"].isArray()) {
+            std::cout << "primitive motionDelta must be of type array"
+                      << std::endl;
+            return false;
+        }
+
+        QJsonArray motionArray = prim["motionDelta"].toArray();
+
+        if (motionArray.size() != 3) {
+            std::cout << "primitive motionDelta array must be of size 3"
+                      << std::endl;
+            return false;
+        }
+
+        for (int i = 0; i < 3; i++) {
+            if (!motionArray[i].isDouble()) {
+                std::cout << "primitive motionDelta must contain "
+                             "floating-point values"
+                          << std::endl;
+                return false;
+            }
+
+            primitive->motionDelta[i] = motionArray[i].toDouble();
+        }
     }
 
     return true;
