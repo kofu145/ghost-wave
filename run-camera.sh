@@ -29,7 +29,7 @@ if [ -z "$BUILD_PROJECT_DIR" ]; then
 fi
 
 EXECUTABLE_PATH="$BUILD_PROJECT_DIR/projects_ray"
-INI_FILE="template_inis/final./wfc_test.ini"
+INI_FILE="template_inis/camera/wfc_test.ini"
 
 for INI_FILE in template_inis/final/*.ini; do
     if [ -x "$EXECUTABLE_PATH" ] || [ -f "$EXECUTABLE_PATH.exe" ]; then
