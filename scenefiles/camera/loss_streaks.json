@@ -1,0 +1,308 @@
+{
+    "name": "loss_streaks",
+    "globalData": {
+        "ambientCoeff": 0.5,
+        "diffuseCoeff": 0.0,
+        "specularCoeff": 0.0,
+        "transparentCoeff": 0.0
+    },
+    "cameraData": {
+        "position": [
+            0.0,
+            0.0,
+            16.0
+        ],
+        "up": [
+            0.0,
+            1.0,
+            0.0
+        ],
+        "focus": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "heightAngle": 35.0,
+        "focalLength": 16.0,
+        "aperture": 0.0
+    },
+    "groups": [
+        {
+            "translate": [
+                -2.5,
+                2.5,
+                -0.5
+            ],
+            "scale": [
+                4.5,
+                4.5,
+                0.1
+            ],
+            "primitives": [
+                {
+                    "type": "cube",
+                    "ambient": [
+                        0.05,
+                        0.05,
+                        0.05
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                2.5,
+                2.5,
+                -0.5
+            ],
+            "scale": [
+                4.5,
+                4.5,
+                0.1
+            ],
+            "primitives": [
+                {
+                    "type": "cube",
+                    "ambient": [
+                        0.05,
+                        0.05,
+                        0.05
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                -2.5,
+                -2.5,
+                -0.5
+            ],
+            "scale": [
+                4.5,
+                4.5,
+                0.1
+            ],
+            "primitives": [
+                {
+                    "type": "cube",
+                    "ambient": [
+                        0.05,
+                        0.05,
+                        0.05
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                2.5,
+                -2.5,
+                -0.5
+            ],
+            "scale": [
+                4.5,
+                4.5,
+                0.1
+            ],
+            "primitives": [
+                {
+                    "type": "cube",
+                    "ambient": [
+                        0.05,
+                        0.05,
+                        0.05
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                -2.5,
+                1.0,
+                0.0
+            ],
+            "scale": [
+                0.2,
+                0.3,
+                0.2
+            ],
+            "primitives": [
+                {
+                    "type": "sphere",
+                    "emissive": [
+                        40.0,
+                        40.0,
+                        40.0
+                    ],
+                    "motionDelta": [
+                        0.0,
+                        3.0,
+                        0.0
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                1.6,
+                1.0,
+                0.0
+            ],
+            "scale": [
+                0.2,
+                0.3,
+                0.2
+            ],
+            "primitives": [
+                {
+                    "type": "sphere",
+                    "emissive": [
+                        40.0,
+                        40.0,
+                        40.0
+                    ],
+                    "motionDelta": [
+                        0.0,
+                        3.0,
+                        0.0
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                3.4,
+                1.0,
+                0.0
+            ],
+            "scale": [
+                0.2,
+                0.3,
+                0.2
+            ],
+            "primitives": [
+                {
+                    "type": "sphere",
+                    "emissive": [
+                        40.0,
+                        40.0,
+                        40.0
+                    ],
+                    "motionDelta": [
+                        0.0,
+                        2.2,
+                        0.0
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                -3.4,
+                -4.0,
+                0.0
+            ],
+            "scale": [
+                0.2,
+                0.3,
+                0.2
+            ],
+            "primitives": [
+                {
+                    "type": "sphere",
+                    "emissive": [
+                        40.0,
+                        40.0,
+                        40.0
+                    ],
+                    "motionDelta": [
+                        0.0,
+                        3.0,
+                        0.0
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                -1.6,
+                -4.0,
+                0.0
+            ],
+            "scale": [
+                0.2,
+                0.3,
+                0.2
+            ],
+            "primitives": [
+                {
+                    "type": "sphere",
+                    "emissive": [
+                        40.0,
+                        40.0,
+                        40.0
+                    ],
+                    "motionDelta": [
+                        0.0,
+                        3.0,
+                        0.0
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                1.2,
+                -4.0,
+                0.0
+            ],
+            "scale": [
+                0.2,
+                0.3,
+                0.2
+            ],
+            "primitives": [
+                {
+                    "type": "sphere",
+                    "emissive": [
+                        40.0,
+                        40.0,
+                        40.0
+                    ],
+                    "motionDelta": [
+                        0.0,
+                        3.0,
+                        0.0
+                    ]
+                }
+            ]
+        },
+        {
+            "translate": [
+                2.0,
+                -3.7,
+                0.0
+            ],
+            "scale": [
+                0.3,
+                0.2,
+                0.2
+            ],
+            "primitives": [
+                {
+                    "type": "sphere",
+                    "emissive": [
+                        40.0,
+                        40.0,
+                        40.0
+                    ],
+                    "motionDelta": [
+                        2.2,
+                        0.0,
+                        0.0
+                    ]
+                }
+            ]
+        }
+    ]
+}

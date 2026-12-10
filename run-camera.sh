@@ -31,7 +31,7 @@ fi
 EXECUTABLE_PATH="$BUILD_PROJECT_DIR/projects_ray"
 INI_FILE="template_inis/camera/wfc_test.ini"
 
-for INI_FILE in template_inis/final/*.ini; do
+for INI_FILE in template_inis/camera/*.ini; do
     if [ -x "$EXECUTABLE_PATH" ] || [ -f "$EXECUTABLE_PATH.exe" ]; then
         echo "Running $EXECUTABLE_PATH with $INI_FILE"
         if [ -x "$EXECUTABLE_PATH" ]; then
