@@ -129,6 +129,11 @@ int main(int argc, char *argv[]) {
     if (settings.contains("Settings/super-sampler-pattern"))
         rtConfig.superSamplerPattern = IniUtils::superSamplerPatternFromString(
             settings.value("Settings/super-sampler-pattern").toString());
+
+    // if (settings.contains("Settings/skybox-texture"))
+    //    rtConfig.skybox = IniUtils::superSamplerPatternFromString(
+    //      settings.value("Settings/skybox-texture").toString());
+
     rtConfig.exposure = settings.value("Settings/exposure", 1.0f).toFloat();
 
     rtConfig.intensity = settings.value("Settings/intensity", 1.0f).toFloat();
@@ -143,6 +148,7 @@ int main(int argc, char *argv[]) {
     rtConfig.enableHDR = settings.value("Feature/hdr", false).toBool();
     rtConfig.enableMotionBlur =
         settings.value("Feature/motionblur", false).toBool();
+    rtConfig.enableSkybox = settings.value("Feature/skybox", false).toBool();
     rtConfig.enableGammaCorrection =
         settings.value("Feature/gamma", false).toBool();
     rtConfig.onlyRenderNormals =

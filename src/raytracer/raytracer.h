@@ -41,6 +41,7 @@ class RayTracer {
                 bool enableParallax = false;
                 bool enableHDR = false;
                 bool enableGammaCorrection = false;
+                bool enableSkybox = false;
                 float exposure = 1.0f;
                 float intensity = 1.0f;
         };
@@ -112,4 +113,6 @@ class RayTracer {
                           const SceneLightData &light,
                           const RayTraceScene &scene, Jitter &jitter,
                           float rayTime) const;
+
+        glm::vec3 sampleSky(const Ray &ray, const RayTraceScene &scene) const;
 };

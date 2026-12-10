@@ -148,8 +148,12 @@ glm::vec3 RayTracer::traceColor(const Ray &ray, const RayTraceScene &scene,
 
     WorldHit hit = traceRay(ray, scene);
 
-    if (!hit.hit)
+    if (!hit.hit) {
+        if (m_config.enableSkybox)
+            return sampleSky(ray, scene);
+
         return glm::vec3(0.0f);
+    }
 
     glm::vec3 color = shade(hit, ray, scene, jitter);
     color += reflectionContribution(hit, ray, scene, depth, jitter);
@@ -350,6 +354,26 @@ glm::vec3 sampleBilinear(const TextureImage *texture, float u, float v,
     glm::vec3 p = (1 - ty) * p1 + ty * p2;
 
     return p;
+}
+
+glm::vec3 RayTracer::sampleSky(const Ray &ray,
+                               const RayTraceScene &scene) const {
+    // copy paste from sphere uv map
+    glm::vec3 d = glm::normalize(ray.direction);
+    const float PI = std::numbers::pi_v<float>;
+    float u = 0.5f + std::atan2(d.z, d.x) / (2.0f * PI);
+    float v = 0.5f + std::asin(glm::clamp(d.y, -1.0f, 1.0f)) / PI;
+    const auto &textures = scene.getTextureTable();
+
+    auto it = textures.find("sky_tests/textures/galaxy_sky.jpg");
+    if (it == textures.end())
+        return glm::vec3(0.0f);
+
+    const TextureImage *texture = &it->second;
+    float halfTexel = 0.5f / texture->height;
+    v = glm::clamp(v, halfTexel, 1.0f - halfTexel);
+
+    return sampleBilinear(texture, u, v, 1.0f, 1.0f) / 255.0f;
 }
 
 float sampleHeight(const TextureImage *texture, float u, float v, float repeatU,

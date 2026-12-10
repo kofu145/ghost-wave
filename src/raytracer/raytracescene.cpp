@@ -73,6 +73,14 @@ RayTraceScene::RayTraceScene(int width, int height, const RenderData &metaData)
     for (const SceneObject &object : m_objects) {
         loadTexture(object.material.bumpMap);
     }
+
+    SceneFileMap skyMap{};
+    skyMap.isUsed = true;
+    skyMap.filename = "sky_tests/textures/galaxy_sky.jpg";
+    skyMap.repeatU = 1.0f;
+    skyMap.repeatV = 1.0f;
+
+    loadTexture(skyMap);
     initializeBVH();
 }
 
